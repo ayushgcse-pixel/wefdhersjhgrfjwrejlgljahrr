@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CodeVerse – Learn Web Development</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0a0a0f;
+      --surface: #111118;
+      --accent1: #ff6b35;
+      --accent2: #00d4aa;
+      --accent3: #a78bfa;
+      --text: #e8e8f0;
+      --muted: #6b6b80;
+      --border: #1e1e2e;
+      --mono: 'Space Mono', monospace;
+      --sans: 'Syne', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 3rem;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { font-family: var(--mono); font-weight: 700; font-size: 1.2rem; color: var(--accent1); letter-spacing: 2px; }
+    .nav-links { display: flex; gap: 0.5rem; }
+    .nav-links a {
+      padding: 0.45rem 1rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--muted);
+      letter-spacing: 1px;
+      transition: all 0.25s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--text); background: var(--border); }
+    .nav-links a.hl { color: var(--accent1); border: 1px solid var(--accent1); }
+    .nav-links a.hl:hover { background: var(--accent1); color: #000; }
+
+    /* ── HERO ── */
+    #home {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .grid-bg {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,107,53,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,107,53,0.06) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridMove 20s linear infinite;
+    }
+    @keyframes gridMove { to { background-position: 60px 60px; } }
+
+    .glow-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+    }
+    .orb1 { width: 500px; height: 500px; background: rgba(255,107,53,0.15); top: -100px; left: -100px; animation: drift1 8s ease-in-out infinite alternate; }
+    .orb2 { width: 400px; height: 400px; background: rgba(0,212,170,0.12); bottom: -80px; right: -80px; animation: drift2 10s ease-in-out infinite alternate; }
+    .orb3 { width: 300px; height: 300px; background: rgba(167,139,250,0.1); top: 50%; left: 50%; transform: translate(-50%,-50%); animation: drift1 12s ease-in-out infinite alternate; }
+    @keyframes drift1 { to { transform: translate(30px, 40px); } }
+    @keyframes drift2 { to { transform: translate(-30px, -40px); } }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      text-align: center;
+      padding: 2rem;
+      animation: fadeUp 1s ease both;
+    }
+    @keyframes fadeUp { from { opacity:0; transform: translateY(40px); } to { opacity:1; transform: translateY(0); } }
+
+    .tag {
+      display: inline-block;
+      font-family: var(--mono); font-size: 0.75rem; letter-spacing: 3px;
+      color: var(--accent2); border: 1px solid var(--accent2);
+      padding: 0.3rem 1rem; border-radius: 2px; margin-bottom: 2rem;
+      animation: fadeUp 1s 0.2s ease both;
+    }
+    h1 {
+      font-size: clamp(3rem, 8vw, 7rem);
+      font-weight: 800; line-height: 1;
+      letter-spacing: -2px;
+      animation: fadeUp 1s 0.3s ease both;
+    }
+    h1 span.o { color: var(--accent1); }
+    h1 span.g { color: var(--accent2); }
+    h1 span.p { color: var(--accent3); }
+    .hero-sub {
+      font-family: var(--mono); font-size: 1rem; color: var(--muted);
+      margin: 1.5rem 0 3rem; line-height: 1.8;
+      animation: fadeUp 1s 0.4s ease both;
+    }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; animation: fadeUp 1s 0.5s ease both; }
+    .btn {
+      padding: 0.8rem 2rem; border-radius: 4px;
+      font-family: var(--mono); font-size: 0.85rem; font-weight: 700;
+      letter-spacing: 1px; text-decoration: none; cursor: pointer;
+      transition: all 0.25s;
+    }
+    .btn-primary { background: var(--accent1); color: #000; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(255,107,53,0.4); }
+    .btn-secondary { border: 1px solid var(--border); color: var(--text); background: transparent; }
+    .btn-secondary:hover { border-color: var(--muted); background: var(--border); }
+
+    .cards-row {
+      display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;
+      margin-top: 4rem;
+      animation: fadeUp 1s 0.7s ease both;
+    }
+    .card-mini {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 1.5rem 2rem;
+      text-align: center; min-width: 160px;
+      transition: all 0.3s;
+      cursor: pointer; text-decoration: none;
+    }
+    .card-mini:hover { transform: translateY(-4px); }
+    .card-mini .icon { font-size: 2rem; margin-bottom: 0.5rem; }
+    .card-mini .label { font-family: var(--mono); font-size: 0.8rem; letter-spacing: 2px; }
+    .card-mini.html { border-color: rgba(255,107,53,0.4); }
+    .card-mini.html:hover { border-color: var(--accent1); box-shadow: 0 0 30px rgba(255,107,53,0.2); }
+    .card-mini.css { border-color: rgba(0,212,170,0.4); }
+    .card-mini.css:hover { border-color: var(--accent2); box-shadow: 0 0 30px rgba(0,212,170,0.2); }
+    .card-mini.js { border-color: rgba(167,139,250,0.4); }
+    .card-mini.js:hover { border-color: var(--accent3); box-shadow: 0 0 30px rgba(167,139,250,0.2); }
+    .card-mini.html .label { color: var(--accent1); }
+    .card-mini.css .label { color: var(--accent2); }
+    .card-mini.js .label { color: var(--accent3); }
+
+    /* ── SECTIONS ── */
+    .section {
+      padding: 7rem 3rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .section-header { margin-bottom: 4rem; }
+    .section-tag {
+      font-family: var(--mono); font-size: 0.7rem; letter-spacing: 4px;
+      margin-bottom: 1rem; display: block;
+    }
+    .section-tag.html { color: var(--accent1); }
+    .section-tag.css { color: var(--accent2); }
+    .section-tag.js { color: var(--accent3); }
+    h2 { font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 800; letter-spacing: -1px; }
+    .section-desc { color: var(--muted); margin-top: 0.75rem; font-family: var(--mono); font-size: 0.85rem; line-height: 1.8; max-width: 600px; }
+
+    .divider {
+      border: none; border-top: 1px solid var(--border);
+      margin: 0;
+    }
+
+    /* ── REFERENCE GRID ── */
+    .ref-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.5rem; }
+    .ref-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+    .ref-card:hover { transform: translateY(-3px); }
+    .ref-card.html:hover { border-color: rgba(255,107,53,0.5); }
+    .ref-card.css:hover { border-color: rgba(0,212,170,0.5); }
+    .ref-card.js:hover { border-color: rgba(167,139,250,0.5); }
+
+    .ref-card .card-top { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
+    .ref-card .tag-pill {
+      font-family: var(--mono); font-size: 0.7rem; letter-spacing: 1px;
+      padding: 0.2rem 0.6rem; border-radius: 3px;
+    }
+    .tag-pill.html { background: rgba(255,107,53,0.15); color: var(--accent1); }
+    .tag-pill.css { background: rgba(0,212,170,0.15); color: var(--accent2); }
+    .tag-pill.js { background: rgba(167,139,250,0.15); color: var(--accent3); }
+    .ref-card h3 { font-family: var(--mono); font-size: 1rem; font-weight: 700; color: var(--text); }
+    .ref-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; margin-bottom: 0.75rem; }
+    .code-block {
+      background: #080810; border: 1px solid var(--border);
+      border-radius: 4px; padding: 0.75rem 1rem;
+      font-family: var(--mono); font-size: 0.78rem;
+      color: #c9d1d9; line-height: 1.6;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .kw { color: #ff79c6; }
+    .attr { color: #8be9fd; }
+    .val { color: #f1fa8c; }
+    .str { color: #50fa7b; }
+    .cm { color: #6272a4; font-style: italic; }
+    .fn { color: #50fa7b; }
+    .nm { color: #bd93f9; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center; padding: 3rem;
+      border-top: 1px solid var(--border);
+      font-family: var(--mono); font-size: 0.75rem; color: var(--muted);
+    }
+    footer span { color: var(--accent1); }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .section { padding: 5rem 1.5rem; }
+      .ref-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">&lt;/CodeVerse&gt;</div>
+  <div class="nav-links">
+    <a href="#home" class="active">Home</a>
+    <a href="#html">HTML</a>
+    <a href="#css">CSS</a>
+    <a href="#javascript">JS</a>
+  </div>
+</nav>
+
+<!-- HOME / HERO -->
+<section id="home">
+  <div class="grid-bg"></div>
+  <div class="glow-orb orb1"></div>
+  <div class="glow-orb orb2"></div>
+  <div class="glow-orb orb3"></div>
+
+  <div class="hero-content">
+    <div class="tag">◆ WEB DEVELOPMENT REFERENCE</div>
+    <h1>
+      <span class="o">HTML</span> · <span class="g">CSS</span><br>
+      · <span class="p">JavaScript</span>
+    </h1>
+    <p class="hero-sub">
+      Your complete visual guide to web languages.<br>
+      Every tag. Every property. Every method.
+    </p>
+    <div class="hero-btns">
+      <a href="#html" class="btn btn-primary">Start Learning</a>
+      <a href="#javascript" class="btn btn-secondary">Jump to JS</a>
+    </div>
+
+    <div class="cards-row">
+      <a href="#html" class="card-mini html">
+        <div class="icon">🏗️</div>
+        <div class="label">HTML</div>
+      </a>
+      <a href="#css" class="card-mini css">
+        <div class="icon">🎨</div>
+        <div class="label">CSS</div>
+      </a>
+      <a href="#javascript" class="card-mini js">
+        <div class="icon">⚡</div>
+        <div class="label">JAVASCRIPT</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────── HTML SECTION ─────────────── -->
+<hr class="divider"/>
+<section id="html" class="section">
+  <div class="section-header reveal">
+    <span class="section-tag html">◆ SECTION 01</span>
+    <h2>HTML Reference</h2>
+    <p class="section-desc">HyperText Markup Language — the skeleton of every webpage. Elements, attributes, and structure explained with live code examples.</p>
+  </div>
+
+  <div class="ref-grid">
+
+    <!-- DOCTYPE -->
+    <div class="ref-card html reveal">
+      <div class="card-top"><span class="tag-pill html">DECLARATION</span></div>
+      <h3>&lt;!DOCTYPE html&gt;</h3>
+      <p>Tells the browser this is an HTML5 document. Must be the very first line.</p>
+      <div class="code-block"><span class="kw">&lt;!DOCTYPE html&gt;</span>
+<span class="kw">&lt;html</span> <span class="attr">lang</span>=<span class="val">"en"</span><span class="kw">&gt;</span>
+  ...
+<span class="kw">&lt;/html&gt;</span></div>
+    </div>
+
+    <!-- HEAD & META -->
+    <div class="ref-card html reveal">
+      <div class="card-top"><span class="tag-pill html">META</span></div>
+      <h3>&lt;head&gt; &amp; &lt;meta&gt;</h3>
+      <p>Contains metadata about the document — charset, viewport, title, SEO description.</p>
+      <div class="code-block"><span class="kw">&lt;head&gt;</span>
+  <span class="kw">&lt;meta</span> <span class="attr">charset</span>=<span class="val">"UTF-8"</span><span class="kw">/&gt;</span>
+  <span class="kw">&lt;meta</span> <span class="attr">name</span>=<span class="val">"viewport"</span>
+        <span class="attr">content</span>=<span class="val">"width=device-width"</span><span class="kw">/&gt;</span>
+  <span class="kw">&lt;title&gt;</span>My Page<span class="kw">&lt;/title&gt;</span>
+<span class="kw">&lt;/head&gt;</span></div>
+    </div>
+
+    <!-- DIV -->
+    <div class="ref-card html reveal">
+      <div class="card-top"><span class="tag-pill html">CONTAINER</span></div>
+      <h3>&lt;div&gt;</h3>
+      <p>A generic block-level container used to group elements. The workhorse of layout building.</p>
+      <div class="code-block"><span class="kw">&lt;div</span> <span class="attr">class</span>=<span class="val">"card"</span> <span class="attr">id</span>=<span class="val">"main"</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;p&gt;</span>Content here<span class="kw">&lt;/p&gt;</span>
+<span class="kw">&lt;/div&gt;</span></div>
+    </div>
+
+    <!-- CLASS & ID -->
+    <div class="ref-card html reveal">
+      <div class="card-top"><span class="tag-pill html">ATTRIBUTE</span></div>
+      <h3>class &amp; id</h3>
+      <p><code>class</code> — reusable selector (multiple elements). <code>id</code> — unique identifier for one element.</p>
+      <div class="code-block"><span class="kw">&lt;div</span> <span class="attr">class</span>=<span class="val">"box active"</span><span class="kw">&gt;</span>...<span class="kw">&lt;/div&gt;</span>
+<span class="kw">&lt;h1</span>  <span class="attr">id</span>=<span class="val">"hero-title"</span><span class="kw">&gt;</span>Hello<span class="kw">&lt;/h1&gt;</span>
+
+<span class="cm">/* class → .box  |  id → #hero-title */</span></div>
+    </div>
+
+    <!-- IMG -->
+    <div class="ref-card html reveal">
+      <div class="card-top"><span class="tag-pill html">MEDIA</span></div>
+      <h3>&lt;img&gt; — src, alt, width, height</h3>
+      <p>Embeds an image. <code>src</code> sets the path, <code>alt</code> provides fallback text for accessibility.</p>
+      <div class="code-block"><span class="kw">&lt;img</span>
+  <span class="attr">src</span>=<span class="val">"photo.jpg"</span>
+  <span class="attr">alt</span>=<span class="val">"A beautiful photo"</span>
+  <span class="attr">width</span>=<span class="val">"400"</span>
+  <span class="attr">height</span>=<span class="val">"300"</span>
+  <span class="attr">loading</span>=<span class="val">"lazy"</span>
+<span class="kw">/&gt;</span></div>
+    </div>
+
+    <!-- ANCHOR -->
+    <div class="ref-card html reveal">
+      <div class="card-top"><span class="tag-pill html">LINK</span></div>
+      <h3>&lt;a&gt; — href, target, rel</h3>
+      <p>Creates hyperlinks. <code>target="_blank"</code> opens in a new tab. <code>rel="noopener"</code> improves security.</p>
+      <div class="code-block"><span class="kw">&lt;a</span>
+  <span class="attr">href</span>=<span class="val">"https://example.com"</span>
+  <span class="attr">target</span>=<span class="val">"_blank"</span>
+  <span class="attr">rel</span>=<span class="val">"noopener noreferrer"</span>
+<span class="kw">&gt;</span>Visit Site<span class="kw">&lt;/a&gt;</span></div>
+    </div>
+
+    <!-- HEADINGS -->
+    <div class="ref-card html reveal">
+      <div class="card-top"><span class="tag-pill html">TEXT</span></div>
+      <h3>&lt;h1&gt; to &lt;h6&gt;</h3>
+      <p>Six levels of headings for document hierarchy. <code>h1</code> = most important, <code>h6</code> = least.</p>
+      <div class="code-block"><span class="kw">&lt;h1&gt;</span>Page Title<span class="kw">&lt;/h1&gt;</span>
+<span class="kw">&lt;h2&gt;</span>Section Title<span class="kw">&lt;/h2&gt;</span>
+<span class="kw">&lt;h3&gt;</span>Subsection<span class="kw">&lt;/h3&gt;</span>
+<span class="kw">&lt;h4&gt;</span>Sub-sub<span class="kw">&lt;/h4&gt;</span></div>
+    </div>
+
+    <!-- LISTS -->
+    <div class="ref-card html reveal">
+      <div class="card-top"><span class="tag-pill html">LIST</span></div>
+      <h3>&lt;ul&gt;, &lt;ol&gt;, &lt;li&gt;</h3>
+      <p><code>ul</code> = unordered (bullets), <code>ol</code> = ordered (numbers), <code>li</code> = list item.</p>
+      <div class="code-block"><span class="kw">&lt;ul&gt;</span>
+  <span class="kw">&lt;li&gt;</span>HTML<span class="kw">&lt;/li&gt;</span>
+  <span class="kw">&lt;li&gt;</span>CSS<span class="kw">&lt;/li&gt;</span>
+<span class="kw">&lt;/ul&gt;</span>
+
+<span class="kw">&lt;ol&gt;</span>
+  <span class="kw">&lt;li&gt;</span>Step One<span class="kw">&lt;/li&gt;</span>
+  <span class="kw">&lt;li&gt;</span>Step Two<span class="kw">&lt;/li&gt;</span>
+<span class="kw">&lt;/ol&gt;</span></div>
+    </div>
+
+    <!-- FORM -->
+    <div class="ref-card html reveal">
+      <div class="card-top"><span class="tag-pill html">FORM</span></div>
+      <h3>&lt;form&gt;, &lt;input&gt;, &lt;button&gt;</h3>
+      <p>Collects user data. <code>action</code> = where to send data. <code>method</code> = GET or POST.</p>
+      <div class="code-block"><span class="kw">&lt;form</span> <span class="attr">action</span>=<span class="val">"/submit"</span> <span class="attr">method</span>=<span class="val">"POST"</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;input</span> <span class="attr">type</span>=<span class="val">"text"</span> <span class="attr">name</span>=<span class="val">"name"</span>
+         <span class="attr">placeholder</span>=<span class="val">"Your name"</span><span class="kw">/&gt;</span>
+  <span class="kw">&lt;input</span> <span class="attr">type</span>=<span class="val">"email"</span> <span class="attr">required</span><span class="kw">/&gt;</span>
+  <span class="kw">&lt;button</span> <span class="attr">type</span>=<span class="val">"submit"</span><span class="kw">&gt;</span>Send<span class="kw">&lt;/button&gt;</span>
+<span class="kw">&lt;/form&gt;</span></div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="ref-card html reveal">
+      <div class="card-top"><span class="tag-pill html">TABLE</span></div>
+      <h3>&lt;table&gt;, &lt;tr&gt;, &lt;td&gt;, &lt;th&gt;</h3>
+      <p>Displays tabular data. <code>thead</code> = header, <code>tbody</code> = body, <code>colspan</code>/<code>rowspan</code> merge cells.</p>
+      <div class="code-block"><span class="kw">&lt;table&gt;</span>
+  <span class="kw">&lt;thead&gt;</span>
+    <span class="kw">&lt;tr&gt;&lt;th&gt;</span>Name<span class="kw">&lt;/th&gt;&lt;th&gt;</span>Age<span class="kw">&lt;/th&gt;&lt;/tr&gt;</span>
+  <span class="kw">&lt;/thead&gt;</span>
+  <span class="kw">&lt;tbody&gt;</span>
+    <span class="kw">&lt;tr&gt;&lt;td&gt;</span>Alice<span class="kw">&lt;/td&gt;&lt;td&gt;</span>25<span class="kw">&lt;/td&gt;&lt;/tr&gt;</span>
+  <span class="kw">&lt;/tbody&gt;</span>
+<span class="kw">&lt;/table&gt;</span></div>
+    </div>
+
+    <!-- SEMANTIC -->
+    <div class="ref-card html reveal">
+      <div class="card-top"><span class="tag-pill html">SEMANTIC</span></div>
+      <h3>Semantic Elements</h3>
+      <p>Meaningful tags: <code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code>, <code>article</code>, <code>aside</code>, <code>footer</code>.</p>
+      <div class="code-block"><span class="kw">&lt;header&gt;</span>Logo + Nav<span class="kw">&lt;/header&gt;</span>
+<span class="kw">&lt;main&gt;</span>
+  <span class="kw">&lt;section&gt;</span>
+    <span class="kw">&lt;article&gt;</span>Blog post<span class="kw">&lt;/article&gt;</span>
+  <span class="kw">&lt;/section&gt;</span>
+  <span class="kw">&lt;aside&gt;</span>Sidebar<span class="kw">&lt;/aside&gt;</span>
+<span class="kw">&lt;/main&gt;</span>
+<span class="kw">&lt;footer&gt;</span>Copyright<span class="kw">&lt;/footer&gt;</span></div>
+    </div>
+
+    <!-- VIDEO / AUDIO -->
+    <div class="ref-card html reveal">
+      <div class="card-top"><span class="tag-pill html">MEDIA</span></div>
+      <h3>&lt;video&gt; &amp; &lt;audio&gt;</h3>
+      <p>Embeds video/audio natively. <code>controls</code> shows player UI, <code>autoplay</code>, <code>loop</code>, <code>muted</code> modify behaviour.</p>
+      <div class="code-block"><span class="kw">&lt;video</span> <span class="attr">src</span>=<span class="val">"clip.mp4"</span>
+       <span class="attr">controls</span> <span class="attr">loop</span> <span class="attr">muted</span>
+       <span class="attr">width</span>=<span class="val">"640"</span><span class="kw">&gt;&lt;/video&gt;</span>
+
+<span class="kw">&lt;audio</span> <span class="attr">src</span>=<span class="val">"song.mp3"</span>
+       <span class="attr">controls</span><span class="kw">&gt;&lt;/audio&gt;</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─────────────── CSS SECTION ─────────────── -->
+<hr class="divider"/>
+<section id="css" class="section">
+  <div class="section-header reveal">
+    <span class="section-tag css">◆ SECTION 02</span>
+    <h2>CSS Reference</h2>
+    <p class="section-desc">Cascading Style Sheets — give your HTML structure its look, feel, and motion. Selectors, box model, flexbox, grid, and animations.</p>
+  </div>
+
+  <div class="ref-grid">
+
+    <!-- Selectors -->
+    <div class="ref-card css reveal">
+      <div class="card-top"><span class="tag-pill css">SELECTORS</span></div>
+      <h3>Selectors</h3>
+      <p>Target elements by type, class, id, attribute, pseudo-class, and pseudo-element.</p>
+      <div class="code-block"><span class="kw">p</span>       { <span class="attr">color</span>: <span class="val">blue</span>; }     <span class="cm">/* type */</span>
+<span class="kw">.card</span>   { <span class="attr">border</span>: <span class="val">1px solid</span>; } <span class="cm">/* class */</span>
+<span class="kw">#hero</span>   { <span class="attr">font-size</span>: <span class="val">2rem</span>; } <span class="cm">/* id */</span>
+<span class="kw">a:hover</span> { <span class="attr">color</span>: <span class="val">red</span>; }     <span class="cm">/* pseudo */</span>
+<span class="kw">p::first-line</span> { <span class="attr">font-weight</span>: <span class="val">bold</span>; }</div>
+    </div>
+
+    <!-- Box Model -->
+    <div class="ref-card css reveal">
+      <div class="card-top"><span class="tag-pill css">BOX MODEL</span></div>
+      <h3>Box Model</h3>
+      <p>Every element is a box: <code>content → padding → border → margin</code>. Use <code>box-sizing: border-box</code> for predictable sizing.</p>
+      <div class="code-block"><span class="kw">.box</span> {
+  <span class="attr">width</span>:   <span class="val">200px</span>;
+  <span class="attr">padding</span>: <span class="val">20px</span>;
+  <span class="attr">border</span>:  <span class="val">2px solid #333</span>;
+  <span class="attr">margin</span>:  <span class="val">10px auto</span>;
+  <span class="attr">box-sizing</span>: <span class="val">border-box</span>;
+}</div>
+    </div>
+
+    <!-- Display & Position -->
+    <div class="ref-card css reveal">
+      <div class="card-top"><span class="tag-pill css">LAYOUT</span></div>
+      <h3>display &amp; position</h3>
+      <p><code>display</code> controls layout type. <code>position</code> controls placement (static, relative, absolute, fixed, sticky).</p>
+      <div class="code-block"><span class="kw">.el</span> { <span class="attr">display</span>: <span class="val">block | inline | flex | grid | none</span>; }
+
+<span class="kw">.sticky-nav</span> {
+  <span class="attr">position</span>: <span class="val">sticky</span>;
+  <span class="attr">top</span>: <span class="val">0</span>;
+}</div>
+    </div>
+
+    <!-- Flexbox -->
+    <div class="ref-card css reveal">
+      <div class="card-top"><span class="tag-pill css">FLEXBOX</span></div>
+      <h3>Flexbox</h3>
+      <p>One-dimensional layout system. <code>justify-content</code> aligns on main axis; <code>align-items</code> on cross axis.</p>
+      <div class="code-block"><span class="kw">.container</span> {
+  <span class="attr">display</span>: <span class="val">flex</span>;
+  <span class="attr">justify-content</span>: <span class="val">space-between</span>;
+  <span class="attr">align-items</span>: <span class="val">center</span>;
+  <span class="attr">gap</span>: <span class="val">1rem</span>;
+  <span class="attr">flex-wrap</span>: <span class="val">wrap</span>;
+}</div>
+    </div>
+
+    <!-- Grid -->
+    <div class="ref-card css reveal">
+      <div class="card-top"><span class="tag-pill css">GRID</span></div>
+      <h3>CSS Grid</h3>
+      <p>Two-dimensional layout. Define rows and columns with <code>grid-template-columns</code> and place items with <code>grid-column</code>/<code>grid-row</code>.</p>
+      <div class="code-block"><span class="kw">.grid</span> {
+  <span class="attr">display</span>: <span class="val">grid</span>;
+  <span class="attr">grid-template-columns</span>: <span class="val">repeat(3, 1fr)</span>;
+  <span class="attr">gap</span>: <span class="val">1rem</span>;
+}
+<span class="kw">.span2</span> { <span class="attr">grid-column</span>: <span class="val">span 2</span>; }</div>
+    </div>
+
+    <!-- Typography -->
+    <div class="ref-card css reveal">
+      <div class="card-top"><span class="tag-pill css">TYPOGRAPHY</span></div>
+      <h3>Typography</h3>
+      <p>Control text appearance: <code>font-family</code>, <code>font-size</code>, <code>font-weight</code>, <code>line-height</code>, <code>letter-spacing</code>.</p>
+      <div class="code-block"><span class="kw">body</span> {
+  <span class="attr">font-family</span>: <span class="val">'Syne', sans-serif</span>;
+  <span class="attr">font-size</span>: <span class="val">16px</span>;
+  <span class="attr">line-height</span>: <span class="val">1.6</span>;
+  <span class="attr">letter-spacing</span>: <span class="val">0.02em</span>;
+  <span class="attr">text-transform</span>: <span class="val">uppercase</span>;
+}</div>
+    </div>
+
+    <!-- Colors -->
+    <div class="ref-card css reveal">
+      <div class="card-top"><span class="tag-pill css">COLOR</span></div>
+      <h3>Colors &amp; Backgrounds</h3>
+      <p>Colors accept named values, hex, rgb, hsl, oklch. Backgrounds support gradients and images.</p>
+      <div class="code-block"><span class="kw">.el</span> {
+  <span class="attr">color</span>: <span class="val">#ff6b35</span>;
+  <span class="attr">background-color</span>: <span class="val">rgba(0,0,0,0.8)</span>;
+  <span class="attr">background</span>: <span class="val">linear-gradient(
+    135deg, #ff6b35, #a78bfa)</span>;
+  <span class="attr">opacity</span>: <span class="val">0.9</span>;
+}</div>
+    </div>
+
+    <!-- CSS Variables -->
+    <div class="ref-card css reveal">
+      <div class="card-top"><span class="tag-pill css">VARIABLES</span></div>
+      <h3>CSS Custom Properties</h3>
+      <p>Define reusable values with <code>--name</code> on <code>:root</code> and reference with <code>var(--name)</code>.</p>
+      <div class="code-block"><span class="kw">:root</span> {
+  <span class="attr">--primary</span>: <span class="val">#ff6b35</span>;
+  <span class="attr">--radius</span>: <span class="val">8px</span>;
+}
+
+<span class="kw">.btn</span> {
+  <span class="attr">background</span>: <span class="val">var(--primary)</span>;
+  <span class="attr">border-radius</span>: <span class="val">var(--radius)</span>;
+}</div>
+    </div>
+
+    <!-- Animations -->
+    <div class="ref-card css reveal">
+      <div class="card-top"><span class="tag-pill css">ANIMATION</span></div>
+      <h3>@keyframes &amp; animation</h3>
+      <p>Define animation steps with <code>@keyframes</code> and apply with <code>animation</code> shorthand.</p>
+      <div class="code-block"><span class="kw">@keyframes</span> <span class="fn">fadeIn</span> {
+  <span class="nm">from</span> { <span class="attr">opacity</span>: <span class="val">0</span>; <span class="attr">transform</span>: <span class="val">translateY(20px)</span>; }
+  <span class="nm">to</span>   { <span class="attr">opacity</span>: <span class="val">1</span>; <span class="attr">transform</span>: <span class="val">translateY(0)</span>; }
+}
+<span class="kw">.card</span> {
+  <span class="attr">animation</span>: <span class="val">fadeIn 0.6s ease both</span>;
+}</div>
+    </div>
+
+    <!-- Transitions -->
+    <div class="ref-card css reveal">
+      <div class="card-top"><span class="tag-pill css">TRANSITION</span></div>
+      <h3>transition</h3>
+      <p>Smoothly animate property changes over time. Specify property, duration, timing function, and delay.</p>
+      <div class="code-block"><span class="kw">.btn</span> {
+  <span class="attr">transition</span>: <span class="val">all 0.3s ease</span>;
+}
+<span class="kw">.btn:hover</span> {
+  <span class="attr">transform</span>: <span class="val">scale(1.05)</span>;
+  <span class="attr">box-shadow</span>: <span class="val">0 8px 20px rgba(0,0,0,0.3)</span>;
+}</div>
+    </div>
+
+    <!-- Media Queries -->
+    <div class="ref-card css reveal">
+      <div class="card-top"><span class="tag-pill css">RESPONSIVE</span></div>
+      <h3>Media Queries</h3>
+      <p>Apply styles based on viewport size, orientation, or device capability. Mobile-first uses <code>min-width</code>.</p>
+      <div class="code-block"><span class="cm">/* Mobile first */</span>
+<span class="kw">.grid</span> { <span class="attr">grid-template-columns</span>: <span class="val">1fr</span>; }
+
+<span class="kw">@media (min-width: 768px)</span> {
+  <span class="kw">.grid</span> { <span class="attr">grid-template-columns</span>: <span class="val">repeat(3,1fr)</span>; }
+}
+
+<span class="kw">@media (prefers-color-scheme: dark)</span> {
+  <span class="kw">body</span> { <span class="attr">background</span>: <span class="val">#000</span>; }
+}</div>
+    </div>
+
+    <!-- Transform -->
+    <div class="ref-card css reveal">
+      <div class="card-top"><span class="tag-pill css">TRANSFORM</span></div>
+      <h3>transform</h3>
+      <p>Move, rotate, scale, or skew elements without affecting page flow. GPU-accelerated and smooth.</p>
+      <div class="code-block"><span class="kw">.el</span> {
+  <span class="attr">transform</span>:
+    <span class="fn">translateX</span>(<span class="val">50px</span>)
+    <span class="fn">rotate</span>(<span class="val">45deg</span>)
+    <span class="fn">scale</span>(<span class="val">1.2</span>)
+    <span class="fn">skewX</span>(<span class="val">10deg</span>);
+}</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─────────────── JAVASCRIPT SECTION ─────────────── -->
+<hr class="divider"/>
+<section id="javascript" class="section">
+  <div class="section-header reveal">
+    <span class="section-tag js">◆ SECTION 03</span>
+    <h2>JavaScript Reference</h2>
+    <p class="section-desc">The language of the web. Variables, functions, DOM manipulation, events, fetch API, and ES6+ features with live examples.</p>
+  </div>
+
+  <div class="ref-grid">
+
+    <!-- Variables -->
+    <div class="ref-card js reveal">
+      <div class="card-top"><span class="tag-pill js">VARIABLES</span></div>
+      <h3>var, let, const</h3>
+      <p><code>const</code> = cannot reassign. <code>let</code> = block-scoped, reassignable. <code>var</code> = function-scoped (avoid).</p>
+      <div class="code-block"><span class="kw">const</span> name = <span class="str">"Alice"</span>;     <span class="cm">// immutable</span>
+<span class="kw">let</span>   age  = <span class="nm">25</span>;        <span class="cm">// mutable</span>
+<span class="kw">var</span>   old  = <span class="str">"avoid"</span>;  <span class="cm">// legacy</span>
+
+<span class="cm">// Destructuring</span>
+<span class="kw">const</span> { x, y } = point;
+<span class="kw">const</span> [a, b]   = array;</div>
+    </div>
+
+    <!-- Functions -->
+    <div class="ref-card js reveal">
+      <div class="card-top"><span class="tag-pill js">FUNCTIONS</span></div>
+      <h3>Functions &amp; Arrow Functions</h3>
+      <p>Classic function declarations vs concise ES6 arrow functions. Arrow functions inherit <code>this</code> from the enclosing scope.</p>
+      <div class="code-block"><span class="cm">// Declaration</span>
+<span class="kw">function</span> <span class="fn">greet</span>(name) {
+  <span class="kw">return</span> <span class="str">`Hello, ${name}!`</span>;
+}
+
+<span class="cm">// Arrow</span>
+<span class="kw">const</span> <span class="fn">add</span> = (a, b) => a + b;
+
+<span class="cm">// Default params</span>
+<span class="kw">const</span> <span class="fn">log</span> = (msg = <span class="str">"Hi"</span>) => console.<span class="fn">log</span>(msg);</div>
+    </div>
+
+    <!-- DOM Selection -->
+    <div class="ref-card js reveal">
+      <div class="card-top"><span class="tag-pill js">DOM</span></div>
+      <h3>DOM Selection</h3>
+      <p>Select elements from the page using built-in methods. <code>querySelector</code> uses CSS selector syntax.</p>
+      <div class="code-block"><span class="cm">// Single element</span>
+<span class="kw">const</span> el = document.<span class="fn">querySelector</span>(<span class="str">'.card'</span>);
+<span class="kw">const</span> id = document.<span class="fn">getElementById</span>(<span class="str">'hero'</span>);
+
+<span class="cm">// Multiple elements</span>
+<span class="kw">const</span> all = document.<span class="fn">querySelectorAll</span>(<span class="str">'li'</span>);
+all.<span class="fn">forEach</span>(item => console.<span class="fn">log</span>(item));</div>
+    </div>
+
+    <!-- DOM Manipulation -->
+    <div class="ref-card js reveal">
+      <div class="card-top"><span class="tag-pill js">DOM</span></div>
+      <h3>DOM Manipulation</h3>
+      <p>Change content, styles, classes, and attributes of elements programmatically.</p>
+      <div class="code-block"><span class="kw">const</span> el = document.<span class="fn">querySelector</span>(<span class="str">'h1'</span>);
+
+el.textContent     = <span class="str">'New Title'</span>;
+el.innerHTML       = <span class="str">'&lt;em&gt;Bold&lt;/em&gt;'</span>;
+el.style.color     = <span class="str">'red'</span>;
+el.classList.<span class="fn">add</span>(<span class="str">'active'</span>);
+el.classList.<span class="fn">toggle</span>(<span class="str">'hidden'</span>);
+el.<span class="fn">setAttribute</span>(<span class="str">'data-id'</span>, <span class="str">'42'</span>);</div>
+    </div>
+
+    <!-- Events -->
+    <div class="ref-card js reveal">
+      <div class="card-top"><span class="tag-pill js">EVENTS</span></div>
+      <h3>Event Listeners</h3>
+      <p>React to user interactions with <code>addEventListener</code>. Common events: click, input, submit, keydown, scroll, resize.</p>
+      <div class="code-block">btn.<span class="fn">addEventListener</span>(<span class="str">'click'</span>, (e) => {
+  e.<span class="fn">preventDefault</span>();
+  console.<span class="fn">log</span>(<span class="str">'Clicked!'</span>, e.target);
+});
+
+document.<span class="fn">addEventListener</span>(<span class="str">'keydown'</span>, e => {
+  <span class="kw">if</span> (e.key === <span class="str">'Escape'</span>) <span class="fn">closeModal</span>();
+});</div>
+    </div>
+
+    <!-- Arrays -->
+    <div class="ref-card js reveal">
+      <div class="card-top"><span class="tag-pill js">ARRAYS</span></div>
+      <h3>Array Methods</h3>
+      <p><code>map</code>, <code>filter</code>, <code>reduce</code>, <code>find</code>, <code>some</code>, <code>every</code> — functional array transforms.</p>
+      <div class="code-block"><span class="kw">const</span> nums = [<span class="nm">1</span>, <span class="nm">2</span>, <span class="nm">3</span>, <span class="nm">4</span>, <span class="nm">5</span>];
+
+nums.<span class="fn">map</span>(n => n * <span class="nm">2</span>);         <span class="cm">// [2,4,6,8,10]</span>
+nums.<span class="fn">filter</span>(n => n > <span class="nm">2</span>);      <span class="cm">// [3,4,5]</span>
+nums.<span class="fn">reduce</span>((a, b) => a + b); <span class="cm">// 15</span>
+nums.<span class="fn">find</span>(n => n > <span class="nm">3</span>);        <span class="cm">// 4</span>
+nums.<span class="fn">includes</span>(<span class="nm">3</span>);             <span class="cm">// true</span></div>
+    </div>
+
+    <!-- Objects -->
+    <div class="ref-card js reveal">
+      <div class="card-top"><span class="tag-pill js">OBJECTS</span></div>
+      <h3>Objects &amp; Spread</h3>
+      <p>Key-value data structures. Use spread <code>...</code> to clone/merge. <code>Object.keys/values/entries</code> to iterate.</p>
+      <div class="code-block"><span class="kw">const</span> user = { name: <span class="str">"Bob"</span>, age: <span class="nm">30</span> };
+
+<span class="cm">// Spread merge</span>
+<span class="kw">const</span> updated = { ...user, age: <span class="nm">31</span> };
+
+<span class="cm">// Iterate</span>
+Object.<span class="fn">entries</span>(user).<span class="fn">forEach</span>(([k, v]) => {
+  console.<span class="fn">log</span>(k, v);
+});</div>
+    </div>
+
+    <!-- Fetch API -->
+    <div class="ref-card js reveal">
+      <div class="card-top"><span class="tag-pill js">ASYNC</span></div>
+      <h3>fetch &amp; async/await</h3>
+      <p>Load data from APIs asynchronously. Use <code>async/await</code> for clean, readable async code with error handling.</p>
+      <div class="code-block"><span class="kw">async function</span> <span class="fn">getData</span>() {
+  <span class="kw">try</span> {
+    <span class="kw">const</span> res  = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="str">'/api/data'</span>);
+    <span class="kw">const</span> data = <span class="kw">await</span> res.<span class="fn">json</span>();
+    console.<span class="fn">log</span>(data);
+  } <span class="kw">catch</span> (err) {
+    console.<span class="fn">error</span>(err);
+  }
+}</div>
+    </div>
+
+    <!-- Promises -->
+    <div class="ref-card js reveal">
+      <div class="card-top"><span class="tag-pill js">ASYNC</span></div>
+      <h3>Promises</h3>
+      <p>Represent a future value. Chain with <code>.then()</code> and <code>.catch()</code>. Use <code>Promise.all</code> for parallel tasks.</p>
+      <div class="code-block"><span class="kw">const</span> p = <span class="kw">new</span> <span class="fn">Promise</span>((resolve, reject) => {
+  setTimeout(() => <span class="fn">resolve</span>(<span class="str">"Done!"</span>), <span class="nm">1000</span>);
+});
+
+p.<span class="fn">then</span>(val => console.<span class="fn">log</span>(val))
+ .<span class="fn">catch</span>(err => console.<span class="fn">error</span>(err));
+
+Promise.<span class="fn">all</span>([fetch(<span class="str">'/a'</span>), fetch(<span class="str">'/b'</span>)]);</div>
+    </div>
+
+    <!-- Classes -->
+    <div class="ref-card js reveal">
+      <div class="card-top"><span class="tag-pill js">OOP</span></div>
+      <h3>Classes</h3>
+      <p>ES6 class syntax for object-oriented programming. <code>constructor</code>, <code>extends</code> for inheritance, <code>super</code> to call parent.</p>
+      <div class="code-block"><span class="kw">class</span> <span class="fn">Animal</span> {
+  <span class="fn">constructor</span>(name) { <span class="kw">this</span>.name = name; }
+  <span class="fn">speak</span>() { <span class="kw">return</span> <span class="str">`${this.name} speaks`</span>; }
+}
+
+<span class="kw">class</span> <span class="fn">Dog</span> <span class="kw">extends</span> <span class="fn">Animal</span> {
+  <span class="fn">speak</span>() { <span class="kw">return</span> <span class="str">`Woof! I'm ${this.name}`</span>; }
+}</div>
+    </div>
+
+    <!-- LocalStorage -->
+    <div class="ref-card js reveal">
+      <div class="card-top"><span class="tag-pill js">STORAGE</span></div>
+      <h3>localStorage &amp; sessionStorage</h3>
+      <p>Store data in the browser. <code>localStorage</code> persists after sessions; <code>sessionStorage</code> clears on tab close.</p>
+      <div class="code-block"><span class="cm">// Save</span>
+localStorage.<span class="fn">setItem</span>(<span class="str">'theme'</span>, <span class="str">'dark'</span>);
+
+<span class="cm">// Read</span>
+<span class="kw">const</span> theme = localStorage.<span class="fn">getItem</span>(<span class="str">'theme'</span>);
+
+<span class="cm">// Objects (must stringify)</span>
+localStorage.<span class="fn">setItem</span>(<span class="str">'user'</span>, JSON.<span class="fn">stringify</span>(obj));
+<span class="kw">const</span> u = JSON.<span class="fn">parse</span>(localStorage.<span class="fn">getItem</span>(<span class="str">'user'</span>));</div>
+    </div>
+
+    <!-- Template Literals -->
+    <div class="ref-card js reveal">
+      <div class="card-top"><span class="tag-pill js">ES6+</span></div>
+      <h3>Template Literals &amp; Modules</h3>
+      <p>Backtick strings support interpolation and multi-line. ES modules use <code>import/export</code> for code organisation.</p>
+      <div class="code-block"><span class="cm">// Template literals</span>
+<span class="kw">const</span> msg = <span class="str">`Hello ${name}, you are ${age}!`</span>;
+
+<span class="cm">// ES Modules</span>
+<span class="kw">export const</span> PI = <span class="nm">3.14</span>;
+<span class="kw">export default function</span> <span class="fn">main</span>() {}
+
+<span class="kw">import</span> { PI } <span class="kw">from</span> <span class="str">'./math.js'</span>;</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Built with ❤️ using <span>HTML · CSS · JavaScript</span> — CodeVerse Reference 2025</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Active nav link
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 200) current = sec.id;
+    });
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+    });
+  });
+</script>
+</body>
+</html>

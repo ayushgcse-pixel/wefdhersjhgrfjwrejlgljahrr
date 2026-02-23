@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduPro - Online Classes | Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #1a1a2e;
+    --accent: #e94560;
+    --gold: #f5a623;
+    --light: #f0f4ff;
+    --card: #16213e;
+    --text: #eee;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--primary);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  /* NAV */
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 40px;
+    background: rgba(22,33,62,0.95);
+    border-bottom: 2px solid var(--accent);
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 4px 30px rgba(233,69,96,0.15);
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--gold);
+    letter-spacing: 2px;
+  }
+  .logo span { color: var(--accent); }
+  nav a {
+    color: var(--text); text-decoration: none; margin-left: 24px;
+    font-weight: 600; font-size: 0.9rem; letter-spacing: 1px;
+    transition: color 0.3s;
+  }
+  nav a:hover, nav a.active { color: var(--accent); }
+
+  /* LOGIN PAGE */
+  .login-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    background: radial-gradient(ellipse at top left, #1a1a2e 0%, #0f3460 50%, #1a1a2e 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .login-container::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23e94560' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .login-box {
+    background: rgba(22,33,62,0.9);
+    border: 1px solid rgba(233,69,96,0.3);
+    border-radius: 20px;
+    padding: 50px 40px;
+    width: 100%; max-width: 440px;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    position: relative;
+    animation: fadeUp 0.7s ease;
+  }
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(40px); }
+    to { opacity:1; transform: translateY(0); }
+  }
+  .login-box h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .login-box p { color: #aaa; margin-bottom: 30px; font-size: 0.9rem; }
+  .form-group { margin-bottom: 20px; }
+  .form-group label {
+    display: block; font-size: 0.85rem;
+    color: #bbb; margin-bottom: 8px; font-weight: 600; letter-spacing: 1px;
+  }
+  .form-group input {
+    width: 100%; padding: 14px 18px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px; color: #fff;
+    font-family: 'Poppins', sans-serif; font-size: 0.95rem;
+    outline: none; transition: all 0.3s;
+  }
+  .form-group input:focus {
+    border-color: var(--accent);
+    background: rgba(233,69,96,0.05);
+    box-shadow: 0 0 20px rgba(233,69,96,0.15);
+  }
+  .btn {
+    width: 100%; padding: 15px;
+    background: linear-gradient(135deg, var(--accent), #c23152);
+    color: #fff; border: none; border-radius: 10px;
+    font-family: 'Poppins', sans-serif; font-size: 1rem; font-weight: 700;
+    cursor: pointer; letter-spacing: 1px;
+    transition: all 0.3s; text-transform: uppercase;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(233,69,96,0.4);
+  }
+  .login-footer { text-align: center; margin-top: 20px; font-size: 0.85rem; color: #888; }
+  .login-footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .badge {
+    position: absolute; top: -15px; right: 20px;
+    background: var(--gold); color: #000;
+    padding: 5px 15px; border-radius: 20px;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 1px;
+  }
+  .social-login { margin-top: 24px; }
+  .social-login p { text-align:center; color:#666; font-size:0.8rem; margin-bottom:12px; position:relative; }
+  .social-login p::before, .social-login p::after {
+    content:''; position:absolute; top:50%; width:35%; height:1px; background:#333;
+  }
+  .social-login p::before { left:0; }
+  .social-login p::after { right:0; }
+  .social-btn {
+    width:100%; padding:12px; border-radius:10px;
+    border:1px solid rgba(255,255,255,0.1);
+    background: transparent; color:#fff;
+    font-family:'Poppins',sans-serif; font-size:0.9rem; cursor:pointer;
+    transition:all 0.3s; display:flex; align-items:center; justify-content:center; gap:10px;
+  }
+  .social-btn:hover { background: rgba(255,255,255,0.05); border-color: var(--gold); }
+
+  /* PAGES hidden */
+  .page { display: none; flex-direction: column; flex: 1; }
+  .page.active { display: flex; }
+  #loginPage { display: flex; }
+
+  /* HOME PAGE */
+  .hero {
+    background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 60%, #16213e 100%);
+    padding: 80px 40px;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::after {
+    content: '📚';
+    position: absolute; font-size: 300px; opacity: 0.03;
+    top: -60px; right: -60px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    color: #fff; line-height: 1.2;
+    margin-bottom: 20px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p { color: #aaa; font-size: 1.1rem; max-width: 600px; margin: 0 auto 30px; }
+  .hero-btns { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; }
+  .btn-outline {
+    padding: 14px 32px;
+    border: 2px solid var(--accent);
+    border-radius: 10px; color: var(--accent);
+    font-family:'Poppins',sans-serif; font-weight:700;
+    cursor:pointer; background:transparent; font-size:0.95rem;
+    transition: all 0.3s; letter-spacing: 1px;
+  }
+  .btn-outline:hover { background: var(--accent); color: #fff; }
+  .btn-sm {
+    padding: 14px 32px; border: none;
+    background: linear-gradient(135deg, var(--accent), #c23152);
+    border-radius: 10px; color: #fff;
+    font-family:'Poppins',sans-serif; font-weight:700;
+    cursor:pointer; font-size:0.95rem;
+    transition: all 0.3s;
+  }
+  .btn-sm:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(233,69,96,0.4); }
+  .stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr));
+    gap: 24px; padding: 50px 40px;
+    background: var(--card);
+  }
+  .stat-card {
+    text-align:center; padding:30px 20px;
+    border-radius:16px;
+    background: linear-gradient(135deg, rgba(233,69,96,0.1), rgba(245,166,35,0.05));
+    border: 1px solid rgba(233,69,96,0.2);
+    transition: transform 0.3s;
+  }
+  .stat-card:hover { transform: translateY(-5px); }
+  .stat-card .num { font-size:2.5rem; font-weight:800; color:var(--gold); }
+  .stat-card .label { color:#aaa; font-size:0.9rem; margin-top:5px; }
+  .courses-section { padding: 60px 40px; background: var(--primary); }
+  .section-title {
+    font-family:'Playfair Display',serif; font-size:2rem;
+    color: var(--gold); margin-bottom: 8px;
+  }
+  .section-sub { color:#888; margin-bottom:40px; }
+  .courses-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:24px; }
+  .course-card {
+    background: var(--card); border-radius:16px; overflow:hidden;
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: all 0.3s; cursor:pointer;
+  }
+  .course-card:hover { transform:translateY(-8px); box-shadow:0 20px 50px rgba(0,0,0,0.4); border-color:var(--accent); }
+  .course-thumb {
+    height:160px; display:flex; align-items:center; justify-content:center;
+    font-size:4rem;
+  }
+  .thumb-1 { background:linear-gradient(135deg,#1a1a6e,#0f3460); }
+  .thumb-2 { background:linear-gradient(135deg,#6e1a1a,#3d0f0f); }
+  .thumb-3 { background:linear-gradient(135deg,#1a6e2a,#0f3d15); }
+  .thumb-4 { background:linear-gradient(135deg,#6e6e1a,#3d3d0f); }
+  .thumb-5 { background:linear-gradient(135deg,#6e1a6e,#3d0f3d); }
+  .thumb-6 { background:linear-gradient(135deg,#1a6e6e,#0f3d3d); }
+  .course-info { padding:20px; }
+  .course-info h3 { font-size:1rem; font-weight:700; margin-bottom:8px; }
+  .course-info p { color:#888; font-size:0.8rem; line-height:1.5; }
+  .course-meta { display:flex; justify-content:space-between; align-items:center; margin-top:16px; }
+  .price { color:var(--gold); font-weight:700; font-size:1.1rem; }
+  .enroll-btn {
+    padding:8px 18px; background:var(--accent); color:#fff;
+    border:none; border-radius:8px; cursor:pointer;
+    font-family:'Poppins',sans-serif; font-size:0.8rem; font-weight:600;
+    transition:all 0.3s;
+  }
+  .enroll-btn:hover { background:#c23152; }
+
+  /* PURCHASE PAGE */
+  .purchase-header {
+    background: linear-gradient(135deg, #0f3460, #1a1a2e);
+    padding: 60px 40px; text-align:center;
+  }
+  .plans-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:24px; padding:60px 40px; }
+  .plan-card {
+    background: var(--card); border-radius:20px;
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 40px 30px; text-align:center;
+    position:relative; transition: all 0.3s;
+  }
+  .plan-card:hover { transform:translateY(-8px); }
+  .plan-card.featured {
+    border-color: var(--gold);
+    background: linear-gradient(135deg, #16213e, #1a2840);
+    box-shadow: 0 20px 60px rgba(245,166,35,0.2);
+    transform: scale(1.05);
+  }
+  .plan-badge {
+    position:absolute; top:-14px; left:50%; transform:translateX(-50%);
+    background: var(--gold); color:#000;
+    padding:5px 20px; border-radius:20px; font-size:0.75rem; font-weight:700;
+  }
+  .plan-name { font-size:1.2rem; font-weight:700; margin-bottom:10px; color:#ccc; }
+  .plan-price { font-size:2.8rem; font-weight:800; color:var(--gold); }
+  .plan-price span { font-size:1rem; color:#888; }
+  .plan-features { list-style:none; margin:24px 0; text-align:left; }
+  .plan-features li { padding:8px 0; color:#aaa; font-size:0.9rem; border-bottom:1px solid rgba(255,255,255,0.05); }
+  .plan-features li::before { content:'✓ '; color:var(--accent); font-weight:700; }
+  .plan-btn {
+    width:100%; padding:14px;
+    background: linear-gradient(135deg, var(--accent), #c23152);
+    color:#fff; border:none; border-radius:10px;
+    font-family:'Poppins',sans-serif; font-weight:700; font-size:1rem;
+    cursor:pointer; transition:all 0.3s; letter-spacing:1px;
+  }
+  .plan-btn:hover { transform:translateY(-2px); box-shadow:0 8px 25px rgba(233,69,96,0.4); }
+  .plan-card.featured .plan-btn { background:linear-gradient(135deg,var(--gold),#e0921a); color:#000; }
+
+  /* PYQ PAGE */
+  .pyq-header {
+    background: linear-gradient(135deg, #16213e, #0f3460);
+    padding: 60px 40px; text-align:center;
+  }
+  .pyq-content { padding: 40px; }
+  .pyq-filters { display:flex; gap:12px; flex-wrap:wrap; margin-bottom:30px; }
+  .filter-btn {
+    padding:8px 20px; border-radius:20px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background:transparent; color:#aaa;
+    cursor:pointer; font-family:'Poppins',sans-serif;
+    transition:all 0.3s;
+  }
+  .filter-btn:hover, .filter-btn.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .pyq-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:20px; }
+  .pyq-card {
+    background:var(--card); border-radius:16px; padding:24px;
+    border:1px solid rgba(255,255,255,0.05);
+    transition:all 0.3s; cursor:pointer;
+  }
+  .pyq-card:hover { border-color:var(--accent); transform:translateY(-4px); }
+  .pyq-year {
+    display:inline-block; background:var(--accent);
+    color:#fff; padding:4px 12px; border-radius:20px;
+    font-size:0.75rem; font-weight:700; margin-bottom:12px;
+  }
+  .pyq-card h3 { font-size:1rem; font-weight:600; margin-bottom:8px; }
+  .pyq-card p { color:#888; font-size:0.85rem; }
+  .pyq-meta { display:flex; gap:16px; margin-top:16px; }
+  .pyq-meta span { color:#666; font-size:0.8rem; }
+  .pyq-meta span strong { color:#aaa; }
+  .download-btn {
+    width:100%; margin-top:16px; padding:10px;
+    background: rgba(233,69,96,0.1); color:var(--accent);
+    border: 1px solid var(--accent); border-radius:8px;
+    font-family:'Poppins',sans-serif; font-size:0.85rem; font-weight:600;
+    cursor:pointer; transition:all 0.3s;
+  }
+  .download-btn:hover { background:var(--accent); color:#fff; }
+
+  /* LIVE CLASS PAGE */
+  .live-header {
+    background: linear-gradient(135deg, #1a0a2e, #0f1a60);
+    padding: 60px 40px; text-align:center;
+  }
+  .live-badge {
+    display:inline-flex; align-items:center; gap:8px;
+    background: rgba(233,69,96,0.2); border:1px solid var(--accent);
+    padding:6px 16px; border-radius:20px; font-size:0.85rem; color:var(--accent);
+    margin-bottom:20px;
+  }
+  .live-dot { width:8px;height:8px;border-radius:50%;background:var(--accent);animation:blink 1s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+  .live-content { padding:40px; display:grid; grid-template-columns:1fr 350px; gap:30px; }
+  @media(max-width:900px){ .live-content{ grid-template-columns:1fr; } }
+  .video-player {
+    background: #000; border-radius:16px; overflow:hidden;
+    aspect-ratio: 16/9; position:relative;
+    border:2px solid rgba(233,69,96,0.3);
+  }
+  .video-placeholder {
+    width:100%; height:100%; display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    background: linear-gradient(135deg, #0a0a1a, #1a1a2e);
+    color:#666;
+  }
+  .play-icon { font-size:4rem; margin-bottom:16px; cursor:pointer; color:#fff; opacity:0.7; transition:opacity 0.3s; }
+  .play-icon:hover { opacity:1; }
+  .live-info { padding:24px 0; }
+  .live-info h2 { font-size:1.4rem; font-weight:700; margin-bottom:8px; }
+  .live-meta { display:flex; gap:20px; color:#888; font-size:0.85rem; margin:12px 0; }
+  .live-tabs { display:flex; gap:0; margin:24px 0; border-bottom:1px solid rgba(255,255,255,0.1); }
+  .live-tab {
+    padding:12px 20px; cursor:pointer; color:#888;
+    font-size:0.9rem; font-weight:600; border-bottom:2px solid transparent;
+    transition:all 0.3s;
+  }
+  .live-tab.active { color:var(--accent); border-bottom-color:var(--accent); }
+  .chat-box {
+    background: var(--card); border-radius:16px;
+    border:1px solid rgba(255,255,255,0.05);
+    display:flex; flex-direction:column; height:500px;
+  }
+  .chat-header {
+    padding:16px 20px; border-bottom:1px solid rgba(255,255,255,0.05);
+    font-weight:700; font-size:0.95rem;
+  }
+  .chat-messages { flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:12px; }
+  .chat-msg { display:flex; gap:10px; align-items:flex-start; }
+  .chat-avatar {
+    width:32px; height:32px; border-radius:50%; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+    font-size:0.75rem; font-weight:700;
+  }
+  .msg-body { flex:1; }
+  .msg-name { font-size:0.75rem; color:#888; margin-bottom:4px; }
+  .msg-text { font-size:0.85rem; color:#ccc; background:rgba(255,255,255,0.04); padding:8px 12px; border-radius:8px; }
+  .chat-input { padding:16px; border-top:1px solid rgba(255,255,255,0.05); display:flex; gap:10px; }
+  .chat-input input {
+    flex:1; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1);
+    border-radius:8px; padding:10px 14px; color:#fff;
+    font-family:'Poppins',sans-serif; font-size:0.85rem; outline:none;
+  }
+  .chat-send {
+    padding:10px 16px; background:var(--accent); color:#fff;
+    border:none; border-radius:8px; cursor:pointer; font-size:1rem;
+  }
+  .schedule-list { display:flex; flex-direction:column; gap:16px; }
+  .schedule-item {
+    background:var(--card); border-radius:12px; padding:20px 24px;
+    display:flex; align-items:center; gap:20px;
+    border:1px solid rgba(255,255,255,0.05); transition:all 0.3s;
+  }
+  .schedule-item:hover { border-color:var(--accent); }
+  .schedule-time {
+    background:rgba(233,69,96,0.15); color:var(--accent);
+    padding:8px 16px; border-radius:8px; font-size:0.85rem; font-weight:700;
+    white-space:nowrap;
+  }
+  .schedule-info h4 { font-size:0.95rem; font-weight:600; }
+  .schedule-info p { color:#888; font-size:0.8rem; margin-top:4px; }
+  .join-btn {
+    margin-left:auto; padding:8px 20px;
+    background:var(--accent); color:#fff;
+    border:none; border-radius:8px; cursor:pointer;
+    font-family:'Poppins',sans-serif; font-size:0.8rem; font-weight:700;
+  }
+
+  /* INSTRUCTOR FOOTER */
+  .instructor-footer {
+    background: linear-gradient(135deg, #0a0a1a, #16213e);
+    border-top: 3px solid var(--accent);
+    padding: 40px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-top: auto;
+  }
+  .instructor-photo {
+    width: 90px; height: 90px; border-radius: 50%;
+    border: 3px solid var(--gold);
+    object-fit: cover;
+    flex-shrink: 0;
+    box-shadow: 0 0 30px rgba(245,166,35,0.3);
+    background: linear-gradient(135deg, var(--card), var(--primary));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem;
+    overflow: hidden;
+  }
+  .instructor-photo img {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+  .instructor-info h3 { font-size:1.2rem; font-weight:700; color:var(--gold); }
+  .instructor-info p { color:#888; font-size:0.85rem; margin-top:4px; }
+  .instructor-social { display:flex; gap:10px; margin-top:12px; }
+  .instructor-social a {
+    padding:6px 14px; background:rgba(255,255,255,0.05);
+    color:#ccc; text-decoration:none; border-radius:6px;
+    font-size:0.8rem; transition:all 0.3s;
+  }
+  .instructor-social a:hover { background:var(--accent); color:#fff; }
+  .instructor-stats { display:flex; gap:24px; margin-left:auto; }
+  .inst-stat { text-align:center; }
+  .inst-stat .n { font-size:1.5rem; font-weight:800; color:var(--gold); }
+  .inst-stat .l { font-size:0.75rem; color:#666; }
+
+  /* TOAST */
+  .toast {
+    position:fixed; bottom:30px; right:30px; z-index:1000;
+    background:var(--accent); color:#fff;
+    padding:14px 24px; border-radius:10px;
+    font-size:0.9rem; font-weight:600;
+    transform:translateY(100px); opacity:0; transition:all 0.4s;
+    box-shadow: 0 10px 30px rgba(233,69,96,0.4);
+  }
+  .toast.show { transform:translateY(0); opacity:1; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width:6px; }
+  ::-webkit-scrollbar-track { background:#0a0a1a; }
+  ::-webkit-scrollbar-thumb { background:var(--accent); border-radius:3px; }
+
+  /* RESPONSIVE */
+  @media(max-width:600px){
+    nav { padding:14px 20px; }
+    nav a { margin-left:12px; font-size:0.8rem; }
+    .hero { padding:50px 20px; }
+    .stats, .courses-section, .purchase-header, .plans-grid, .pyq-content, .live-header, .live-content { padding:30px 20px; }
+    .login-box { padding:40px 24px; }
+    .instructor-footer { flex-direction:column; text-align:center; }
+    .instructor-stats { margin-left:0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="logo">Edu<span>Pro</span></div>
+  <div>
+    <a href="#" onclick="showPage('loginPage')" id="nav-login" class="active">Login</a>
+    <a href="#" onclick="showPage('homePage')" id="nav-home">Home</a>
+    <a href="#" onclick="showPage('purchasePage')" id="nav-purchase">Purchase</a>
+    <a href="#" onclick="showPage('pyqPage')" id="nav-pyq">PYQ</a>
+    <a href="#" onclick="showPage('livePage')" id="nav-live">Live Class</a>
+  </div>
+</nav>
+
+<!-- ========== LOGIN PAGE ========== -->
+<div id="loginPage" class="page active">
+  <div class="login-container">
+    <div class="login-box">
+      <div class="badge">🎓 STUDENT PORTAL</div>
+      <h2>Welcome Back!</h2>
+      <p>Login to access your classes & study material</p>
+      <div class="form-group">
+        <label>EMAIL ADDRESS</label>
+        <input type="email" id="loginEmail" placeholder="student@example.com">
+      </div>
+      <div class="form-group">
+        <label>PASSWORD</label>
+        <input type="password" id="loginPass" placeholder="Enter your password">
+      </div>
+      <button class="btn" onclick="doLogin()">LOGIN TO PORTAL →</button>
+      <div class="login-footer">
+        <a href="#">Forgot Password?</a> &nbsp;|&nbsp;
+        Don't have account? <a href="#" onclick="showPage('purchasePage')">Register Now</a>
+      </div>
+      <div class="social-login">
+        <p>or continue with</p>
+        <button class="social-btn" onclick="doLogin()">🔵 &nbsp; Continue with Google</button>
+      </div>
+    </div>
+  </div>
+  <!-- INSTRUCTOR FOOTER -->
+  <footer class="instructor-footer">
+    <div class="instructor-photo">
+      <img src="your-photo.jpg" onerror="this.parentElement.innerHTML='👨‍🏫'" alt="Instructor Photo">
+    </div>
+    <div class="instructor-info">
+      <h3>Your Instructor Name</h3>
+      <p>🎓 Senior Educator | IIT/UPSC/JEE Expert</p>
+      <div class="instructor-social">
+        <a href="#">📺 YouTube</a>
+        <a href="#">📸 Instagram</a>
+        <a href="#">📱 Telegram</a>
+      </div>
+    </div>
+    <div class="instructor-stats">
+      <div class="inst-stat"><div class="n">50K+</div><div class="l">Students</div></div>
+      <div class="inst-stat"><div class="n">200+</div><div class="l">Videos</div></div>
+      <div class="inst-stat"><div class="n">95%</div><div class="l">Success</div></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ========== HOME PAGE ========== -->
+<div id="homePage" class="page">
+  <div class="hero">
+    <h1>Learn Smarter,<br><span>Achieve More</span> 🎯</h1>
+    <p>India's most trusted online learning platform for UPSC, JEE, NEET, SSC and all competitive exams</p>
+    <div class="hero-btns">
+      <button class="btn-sm" onclick="showPage('livePage')">🔴 Join Live Class</button>
+      <button class="btn-outline" onclick="showPage('purchasePage')">Explore Plans</button>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat-card"><div class="num">50,000+</div><div class="label">Active Students</div></div>
+    <div class="stat-card"><div class="num">500+</div><div class="label">Video Lectures</div></div>
+    <div class="stat-card"><div class="num">200+</div><div class="label">Practice Tests</div></div>
+    <div class="stat-card"><div class="num">95%</div><div class="label">Success Rate</div></div>
+  </div>
+  <div class="courses-section">
+    <div class="section-title">Popular Courses</div>
+    <div class="section-sub">Hand-picked courses for your exam preparation</div>
+    <div class="courses-grid">
+      <div class="course-card" onclick="showPage('purchasePage')">
+        <div class="course-thumb thumb-1">📜</div>
+        <div class="course-info">
+          <h3>UPSC Civil Services 2025</h3>
+          <p>Complete preparation for IAS/IPS with comprehensive study material and mock tests</p>
+          <div class="course-meta"><span class="price">₹4,999</span><button class="enroll-btn">Enroll Now</button></div>
+        </div>
+      </div>
+      <div class="course-card" onclick="showPage('purchasePage')">
+        <div class="course-thumb thumb-2">🔬</div>
+        <div class="course-info">
+          <h3>JEE Main & Advanced</h3>
+          <p>Physics, Chemistry & Maths with expert faculty and 10 years PYQ analysis</p>
+          <div class="course-meta"><span class="price">₹5,999</span><button class="enroll-btn">Enroll Now</button></div>
+        </div>
+      </div>
+      <div class="course-card" onclick="showPage('purchasePage')">
+        <div class="course-thumb thumb-3">🏥</div>
+        <div class="course-info">
+          <h3>NEET UG Complete Package</h3>
+          <p>Biology, Physics & Chemistry with NCERT focus and previous year questions</p>
+          <div class="course-meta"><span class="price">₹3,999</span><button class="enroll-btn">Enroll Now</button></div>
+        </div>
+      </div>
+      <div class="course-card" onclick="showPage('purchasePage')">
+        <div class="course-thumb thumb-4">📊</div>
+        <div class="course-info">
+          <h3>SSC CGL / CHSL</h3>
+          <p>Quantitative Aptitude, English, GK and Reasoning with shortcuts</p>
+          <div class="course-meta"><span class="price">₹2,499</span><button class="enroll-btn">Enroll Now</button></div>
+        </div>
+      </div>
+      <div class="course-card" onclick="showPage('purchasePage')">
+        <div class="course-thumb thumb-5">🏦</div>
+        <div class="course-info">
+          <h3>Banking PO / Clerk</h3>
+          <p>IBPS, SBI, RBI preparation with complete banking awareness material</p>
+          <div class="course-meta"><span class="price">₹1,999</span><button class="enroll-btn">Enroll Now</button></div>
+        </div>
+      </div>
+      <div class="course-card" onclick="showPage('purchasePage')">
+        <div class="course-thumb thumb-6">🛡️</div>
+        <div class="course-info">
+          <h3>Defence (CDS / NDA)</h3>
+          <p>Mathematics, English and General Knowledge for all defence exams</p>
+          <div class="course-meta"><span class="price">₹2,999</span><button class="enroll-btn">Enroll Now</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="instructor-footer">
+    <div class="instructor-photo">
+      <img src="your-photo.jpg" onerror="this.parentElement.innerHTML='👨‍🏫'" alt="Instructor Photo">
+    </div>
+    <div class="instructor-info">
+      <h3>Your Instructor Name</h3>
+      <p>🎓 Senior Educator | IIT/UPSC/JEE Expert</p>
+      <div class="instructor-social">
+        <a href="#">📺 YouTube</a><a href="#">📸 Instagram</a><a href="#">📱 Telegram</a>
+      </div>
+    </div>
+    <div class="instructor-stats">
+      <div class="inst-stat"><div class="n">50K+</div><div class="l">Students</div></div>
+      <div class="inst-stat"><div class="n">200+</div><div class="l">Videos</div></div>
+      <div class="inst-stat"><div class="n">95%</div><div class="l">Success</div></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ========== PURCHASE PAGE ========== -->
+<div id="purchasePage" class="page">
+  <div class="purchase-header">
+    <h1 style="font-family:'Playfair Display',serif;font-size:2.5rem;color:var(--gold);">Choose Your Plan</h1>
+    <p style="color:#aaa;margin-top:12px;font-size:1.05rem;">Invest in your future. Unlock unlimited access today!</p>
+  </div>
+  <div class="plans-grid" style="align-items:start">
+    <div class="plan-card">
+      <div class="plan-name">🎯 Basic Plan</div>
+      <div class="plan-price">₹999 <span>/ month</span></div>
+      <ul class="plan-features">
+        <li>5 Courses Access</li>
+        <li>Video Lectures (SD Quality)</li>
+        <li>Practice Tests (Basic)</li>
+        <li>PDF Study Material</li>
+        <li>Forum Support</li>
+        <li>Mobile App Access</li>
+      </ul>
+      <button class="plan-btn" onclick="buyPlan('Basic', 999)">Get Started</button>
+    </div>
+    <div class="plan-card featured">
+      <div class="plan-badge">⭐ MOST POPULAR</div>
+      <div class="plan-name">🚀 Pro Plan</div>
+      <div class="plan-price">₹2,499 <span>/ month</span></div>
+      <ul class="plan-features">
+        <li>All Courses Unlimited Access</li>
+        <li>HD Video Lectures</li>
+        <li>Live Classes Daily</li>
+        <li>Mock Tests Unlimited</li>
+        <li>Previous Year Papers</li>
+        <li>Doubt Clearing Sessions</li>
+        <li>Personal Mentorship</li>
+        <li>Certificate on Completion</li>
+      </ul>
+      <button class="plan-btn" onclick="buyPlan('Pro', 2499)">Buy Pro Plan</button>
+    </div>
+    <div class="plan-card">
+      <div class="plan-name">👑 Elite Plan</div>
+      <div class="plan-price">₹4,999 <span>/ month</span></div>
+      <ul class="plan-features">
+        <li>Everything in Pro</li>
+        <li>1-on-1 Mentoring (4hrs/mo)</li>
+        <li>Interview Preparation</li>
+        <li>Current Affairs Daily</li>
+        <li>Answer Writing Evaluation</li>
+        <li>Job Alerts & Notifications</li>
+        <li>Priority Doubt Resolution</li>
+        <li>Lifetime Access to Material</li>
+      </ul>
+      <button class="plan-btn" onclick="buyPlan('Elite', 4999)">Get Elite</button>
+    </div>
+  </div>
+  <!-- Payment Modal -->
+  <div id="payModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:200;display:none;align-items:center;justify-content:center;">
+    <div style="background:var(--card);border-radius:20px;padding:40px;width:90%;max-width:420px;border:1px solid rgba(233,69,96,0.3);">
+      <h3 style="color:var(--gold);font-family:'Playfair Display',serif;margin-bottom:6px;">Complete Payment</h3>
+      <p id="payTitle" style="color:#888;margin-bottom:24px;"></p>
+      <div class="form-group">
+        <label>CARD NUMBER</label>
+        <input type="text" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCard(this)">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div class="form-group"><label>EXPIRY</label><input type="text" placeholder="MM/YY" maxlength="5"></div>
+        <div class="form-group"><label>CVV</label><input type="password" placeholder="123" maxlength="3"></div>
+      </div>
+      <div class="form-group"><label>CARDHOLDER NAME</label><input type="text" placeholder="Your Full Name"></div>
+      <button class="btn" onclick="confirmPay()">💳 PAY NOW</button>
+      <button onclick="document.getElementById('payModal').style.display='none'" style="width:100%;margin-top:12px;padding:12px;background:transparent;border:1px solid rgba(255,255,255,0.1);border-radius:10px;color:#aaa;cursor:pointer;font-family:'Poppins',sans-serif;">Cancel</button>
+    </div>
+  </div>
+  <footer class="instructor-footer">
+    <div class="instructor-photo">
+      <img src="your-photo.jpg" onerror="this.parentElement.innerHTML='👨‍🏫'" alt="Instructor Photo">
+    </div>
+    <div class="instructor-info">
+      <h3>Your Instructor Name</h3>
+      <p>🎓 Senior Educator | IIT/UPSC/JEE Expert</p>
+      <div class="instructor-social">
+        <a href="#">📺 YouTube</a><a href="#">📸 Instagram</a><a href="#">📱 Telegram</a>
+      </div>
+    </div>
+    <div class="instructor-stats">
+      <div class="inst-stat"><div class="n">50K+</div><div class="l">Students</div></div>
+      <div class="inst-stat"><div class="n">200+</div><div class="l">Videos</div></div>
+      <div class="inst-stat"><div class="n">95%</div><div class="l">Success</div></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ========== PYQ PAGE ========== -->
+<div id="pyqPage" class="page">
+  <div class="pyq-header">
+    <h1 style="font-family:'Playfair Display',serif;font-size:2.5rem;color:var(--gold);">Previous Year Questions</h1>
+    <p style="color:#aaa;margin-top:12px;">Download and practice from official past papers</p>
+  </div>
+  <div class="pyq-content">
+    <div class="pyq-filters">
+      <button class="filter-btn active">All Exams</button>
+      <button class="filter-btn" onclick="filterActive(this)">UPSC</button>
+      <button class="filter-btn" onclick="filterActive(this)">JEE</button>
+      <button class="filter-btn" onclick="filterActive(this)">NEET</button>
+      <button class="filter-btn" onclick="filterActive(this)">SSC</button>
+      <button class="filter-btn" onclick="filterActive(this)">Banking</button>
+    </div>
+    <div class="pyq-grid">
+      <div class="pyq-card"><span class="pyq-year">2024</span><h3>UPSC Civil Services Prelims 2024</h3><p>GS Paper I & II (CSAT) - Complete Question Paper with Official Answer Key</p><div class="pyq-meta"><span><strong>150</strong> Questions</span><span><strong>2</strong> Papers</span><span><strong>4.2 MB</strong></span></div><button class="download-btn" onclick="downloadPYQ('UPSC Prelims 2024')">📥 Download PDF</button></div>
+      <div class="pyq-card"><span class="pyq-year">2024</span><h3>JEE Main January 2024 (All Shifts)</h3><p>All 4 shifts with detailed solutions by expert faculty for JEE aspirants</p><div class="pyq-meta"><span><strong>300</strong> Questions</span><span><strong>4</strong> Shifts</span><span><strong>8.5 MB</strong></span></div><button class="download-btn" onclick="downloadPYQ('JEE Main Jan 2024')">📥 Download PDF</button></div>
+      <div class="pyq-card"><span class="pyq-year">2024</span><h3>NEET UG 2024 Official Paper</h3><p>Biology, Physics & Chemistry with NCERT references and detailed answer key</p><div class="pyq-meta"><span><strong>180</strong> Questions</span><span><strong>3</strong> Subjects</span><span><strong>5.1 MB</strong></span></div><button class="download-btn" onclick="downloadPYQ('NEET UG 2024')">📥 Download PDF</button></div>
+      <div class="pyq-card"><span class="pyq-year">2023</span><h3>SSC CGL Tier 1 2023</h3><p>All shifts combined - Quant, English, GK and Reasoning with solutions</p><div class="pyq-meta"><span><strong>100</strong> Questions</span><span><strong>6</strong> Shifts</span><span><strong>6.8 MB</strong></span></div><button class="download-btn" onclick="downloadPYQ('SSC CGL 2023')">📥 Download PDF</button></div>
+      <div class="pyq-card"><span class="pyq-year">2023</span><h3>IBPS PO Mains 2023</h3><p>Complete paper with Data Analysis, Reasoning, English and GK sections</p><div class="pyq-meta"><span><strong>155</strong> Questions</span><span><strong>5</strong> Sections</span><span><strong>3.9 MB</strong></span></div><button class="download-btn" onclick="downloadPYQ('IBPS PO 2023')">📥 Download PDF</button></div>
+      <div class="pyq-card"><span class="pyq-year">2023</span><h3>UPSC Mains GS 1-4 (2023)</h3><p>All four General Studies papers with model answers and topper copies</p><div class="pyq-meta"><span><strong>80</strong> Questions</span><span><strong>4</strong> Papers</span><span><strong>12.3 MB</strong></span></div><button class="download-btn" onclick="downloadPYQ('UPSC Mains 2023')">📥 Download PDF</button></div>
+      <div class="pyq-card"><span class="pyq-year">2022</span><h3>JEE Advanced 2022</h3><p>Both papers with complete solutions - most detailed analysis available online</p><div class="pyq-meta"><span><strong>108</strong> Questions</span><span><strong>2</strong> Papers</span><span><strong>7.2 MB</strong></span></div><button class="download-btn" onclick="downloadPYQ('JEE Advanced 2022')">📥 Download PDF</button></div>
+      <div class="pyq-card"><span class="pyq-year">2022</span><h3>NEET PG 2022</h3><p>Complete paper for medical PG aspirants with detailed subject-wise analysis</p><div class="pyq-meta"><span><strong>200</strong> Questions</span><span><strong>1</strong> Paper</span><span><strong>4.5 MB</strong></span></div><button class="download-btn" onclick="downloadPYQ('NEET PG 2022')">📥 Download PDF</button></div>
+    </div>
+  </div>
+  <footer class="instructor-footer">
+    <div class="instructor-photo">
+      <img src="your-photo.jpg" onerror="this.parentElement.innerHTML='👨‍🏫'" alt="Instructor Photo">
+    </div>
+    <div class="instructor-info">
+      <h3>Your Instructor Name</h3>
+      <p>🎓 Senior Educator | IIT/UPSC/JEE Expert</p>
+      <div class="instructor-social">
+        <a href="#">📺 YouTube</a><a href="#">📸 Instagram</a><a href="#">📱 Telegram</a>
+      </div>
+    </div>
+    <div class="instructor-stats">
+      <div class="inst-stat"><div class="n">50K+</div><div class="l">Students</div></div>
+      <div class="inst-stat"><div class="n">200+</div><div class="l">Videos</div></div>
+      <div class="inst-stat"><div class="n">95%</div><div class="l">Success</div></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ========== LIVE CLASS PAGE ========== -->
+<div id="livePage" class="page">
+  <div class="live-header">
+    <div class="live-badge"><div class="live-dot"></div> LIVE NOW</div>
+    <h1 style="font-family:'Playfair Display',serif;font-size:2.5rem;color:var(--gold);">Live Classrooms</h1>
+    <p style="color:#aaa;margin-top:12px;">Join interactive live sessions with your instructor</p>
+  </div>
+  <div class="live-content">
+    <!-- Video + Info -->
+    <div>
+      <div class="video-player">
+        <div class="video-placeholder">
+          <div class="play-icon" onclick="playVideo()">▶️</div>
+          <p style="font-size:0.9rem">UPSC GS Paper I - Indian History</p>
+          <p style="font-size:0.75rem;margin-top:6px;color:#555">Click to join live class</p>
+          <div style="position:absolute;top:16px;right:16px;background:var(--accent);padding:5px 12px;border-radius:6px;font-size:0.75rem;font-weight:700;">🔴 LIVE</div>
+        </div>
+      </div>
+      <div class="live-info">
+        <h2>UPSC 2025 - Indian History & Culture (Live)</h2>
+        <div class="live-meta">
+          <span>👁️ 1,248 watching</span>
+          <span>⏱️ Started 45 min ago</span>
+          <span>📅 Today, 7:00 PM</span>
+        </div>
+        <div class="live-tabs">
+          <div class="live-tab active" onclick="switchTab(this,'scheduleDiv')">Schedule</div>
+          <div class="live-tab" onclick="switchTab(this,'notesDiv')">Notes</div>
+          <div class="live-tab" onclick="switchTab(this,'resourceDiv')">Resources</div>
+        </div>
+        <div id="scheduleDiv">
+          <div class="schedule-list">
+            <div class="schedule-item">
+              <div class="schedule-time">7:00 PM</div>
+              <div class="schedule-info"><h4>🔴 UPSC History - Ancient India</h4><p>Today • Currently Live • 1,248 students</p></div>
+              <button class="join-btn" onclick="showToast('Joining class...')">Join Now</button>
+            </div>
+            <div class="schedule-item">
+              <div class="schedule-time">9:00 PM</div>
+              <div class="schedule-info"><h4>📐 JEE Math - Integration</h4><p>Today • Upcoming • 340 enrolled</p></div>
+              <button class="join-btn" onclick="showToast('Reminder set!')">Set Reminder</button>
+            </div>
+            <div class="schedule-item">
+              <div class="schedule-time">6:00 AM</div>
+              <div class="schedule-info"><h4>🧬 NEET Biology - Cell Division</h4><p>Tomorrow • 520 enrolled</p></div>
+              <button class="join-btn" onclick="showToast('Reminder set!')">Set Reminder</button>
+            </div>
+            <div class="schedule-item">
+              <div class="schedule-time">8:00 PM</div>
+              <div class="schedule-info"><h4>📊 SSC Quantitative Aptitude</h4><p>Tomorrow • 890 enrolled</p></div>
+              <button class="join-btn" onclick="showToast('Reminder set!')">Set Reminder</button>
+            </div>
+          </div>
+        </div>
+        <div id="notesDiv" style="display:none;padding:20px;background:var(--card);border-radius:12px;">
+          <p style="color:#aaa;line-height:1.8;">📝 <strong style="color:#fff">Today's Topics:</strong></p>
+          <p style="color:#888;margin-top:12px;line-height:1.8;">• Indus Valley Civilisation - Key sites<br>• Vedic Period - Early & Later Vedic Age<br>• Sangam Age - Literature & Trade<br>• Mauryan Empire - Administration<br>• Important MCQs for UPSC Prelims</p>
+          <button class="download-btn" style="max-width:200px;margin-top:16px;" onclick="downloadPYQ('Class Notes')">📥 Download Notes</button>
+        </div>
+        <div id="resourceDiv" style="display:none;padding:20px;background:var(--card);border-radius:12px;">
+          <p style="color:#aaa;margin-bottom:16px;">📦 <strong style="color:#fff">Class Resources:</strong></p>
+          <button class="download-btn" style="margin-bottom:10px;" onclick="downloadPYQ('DPP Sheet')">📥 DPP Sheet - Ancient India</button>
+          <button class="download-btn" style="margin-bottom:10px;" onclick="downloadPYQ('Mind Map')">📥 Mind Map - Indus Valley</button>
+          <button class="download-btn" onclick="downloadPYQ('Quiz')">📥 Quick Quiz PDF</button>
+        </div>
+      </div>
+    </div>
+    <!-- Chat Box -->
+    <div>
+      <div class="chat-box">
+        <div class="chat-header">💬 Live Chat <span style="color:#888;font-weight:400;font-size:0.8rem">(1,248 online)</span></div>
+        <div class="chat-messages" id="chatMessages">
+          <div class="chat-msg">
+            <div class="chat-avatar" style="background:#1a6e3a">RS</div>
+            <div class="msg-body"><div class="msg-name">Rahul Singh</div><div class="msg-text">Sir please explain Harappan trade network again 🙏</div></div>
+          </div>
+          <div class="chat-msg">
+            <div class="chat-avatar" style="background:#6e1a3a">PK</div>
+            <div class="msg-body"><div class="msg-name">Priya Kumari</div><div class="msg-text">Thank you sir, this is very helpful! ❤️</div></div>
+          </div>
+          <div class="chat-msg">
+            <div class="chat-avatar" style="background:#1a3a6e">AV</div>
+            <div class="msg-body"><div class="msg-name">Amit Verma</div><div class="msg-text">What are the important topics for prelims 2025?</div></div>
+          </div>
+          <div class="chat-msg">
+            <div class="chat-avatar" style="background:#3a1a6e">SK</div>
+            <div class="msg-body"><div class="msg-name">Sunita Kaur</div><div class="msg-text">Sir can you make notes available? 🙏</div></div>
+          </div>
+          <div class="chat-msg">
+            <div class="chat-avatar" style="background:#6e3a1a">MJ</div>
+            <div class="msg-body"><div class="msg-name">Mohan Jha</div><div class="msg-text">🔥 This explanation is fire! Loved it!</div></div>
+          </div>
+        </div>
+        <div class="chat-input">
+          <input type="text" id="chatInput" placeholder="Type your question..." onkeypress="if(event.key==='Enter')sendChat()">
+          <button class="chat-send" onclick="sendChat()">➤</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="instructor-footer">
+    <div class="instructor-photo">
+      <img src="your-photo.jpg" onerror="this.parentElement.innerHTML='👨‍🏫'" alt="Instructor Photo">
+    </div>
+    <div class="instructor-info">
+      <h3>Your Instructor Name</h3>
+      <p>🎓 Senior Educator | IIT/UPSC/JEE Expert</p>
+      <div class="instructor-social">
+        <a href="#">📺 YouTube</a><a href="#">📸 Instagram</a><a href="#">📱 Telegram</a>
+      </div>
+    </div>
+    <div class="instructor-stats">
+      <div class="inst-stat"><div class="n">50K+</div><div class="l">Students</div></div>
+      <div class="inst-stat"><div class="n">200+</div><div class="l">Videos</div></div>
+      <div class="inst-stat"><div class="n">95%</div><div class="l">Success</div></div>
+    </div>
+  </footer>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+    const map = {loginPage:'nav-login',homePage:'nav-home',purchasePage:'nav-purchase',pyqPage:'nav-pyq',livePage:'nav-live'};
+    document.getElementById(map[id])?.classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function doLogin() {
+    showToast('✅ Login Successful! Welcome Back!');
+    setTimeout(() => showPage('homePage'), 800);
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  function buyPlan(name, price) {
+    const modal = document.getElementById('payModal');
+    document.getElementById('payTitle').textContent = `${name} Plan - ₹${price.toLocaleString()}/month`;
+    modal.style.display = 'flex';
+  }
+
+  function confirmPay() {
+    document.getElementById('payModal').style.display = 'none';
+    showToast('🎉 Payment Successful! Plan Activated!');
+  }
+
+  function formatCard(el) {
+    let v = el.value.replace(/\D/g,'').substring(0,16);
+    el.value = v.replace(/(.{4})/g,'$1 ').trim();
+  }
+
+  function filterActive(el) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  function downloadPYQ(name) {
+    showToast(`📥 Downloading: ${name}`);
+  }
+
+  function playVideo() {
+    showToast('🔴 Joining Live Class...');
+  }
+
+  function switchTab(el, divId) {
+    document.querySelectorAll('.live-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    ['scheduleDiv','notesDiv','resourceDiv'].forEach(id => document.getElementById(id).style.display='none');
+    document.getElementById(divId).style.display = 'block';
+  }
+
+  const names = ['Anjali','Vikram','Deepa','Ravi','Sneha','Arjun'];
+  const colors = ['#1a6e3a','#6e1a3a','#1a3a6e','#3a1a6e','#6e3a1a','#1a6e6e'];
+  const msgs = [
+    'Great explanation sir! 🙏','Can you repeat that please?','Thank you so much!',
+    'Which book should I refer?','Will this come in prelims?','Amazing session! 🔥',
+    'Sir, notes kab milenge?','Notes share karo please','This is very helpful!','❤️❤️❤️'
+  ];
+  setInterval(() => {
+    const box = document.getElementById('chatMessages');
+    const i = Math.floor(Math.random()*names.length);
+    const msg = msgs[Math.floor(Math.random()*msgs.length)];
+    const div = document.createElement('div'); div.className='chat-msg';
+    div.innerHTML = `<div class="chat-avatar" style="background:${colors[i]}">${names[i].slice(0,2).toUpperCase()}</div><div class="msg-body"><div class="msg-name">${names[i]}</div><div class="msg-text">${msg}</div></div>`;
+    box.appendChild(div); box.scrollTop = box.scrollHeight;
+  }, 4000);
+
+  function sendChat() {
+    const inp = document.getElementById('chatInput');
+    if(!inp.value.trim()) return;
+    const box = document.getElementById('chatMessages');
+    const div = document.createElement('div'); div.className='chat-msg';
+    div.innerHTML = `<div class="chat-avatar" style="background:var(--accent)">YOU</div><div class="msg-body"><div class="msg-name">You</div><div class="msg-text">${inp.value}</div></div>`;
+    box.appendChild(div); box.scrollTop = box.scrollHeight;
+    inp.value = '';
+  }
+</script>
+</body>
+</html>

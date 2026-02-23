@@ -1,0 +1,2474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Web Dev Notes 📚 — Full Reference</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Fira+Code&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f0f4ff;
+      color: #333;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      background: #fff;
+      border-bottom: 3px solid #4f46e5;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 99;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .logo { font-size: 1.2rem; font-weight: 700; color: #4f46e5; }
+    .logo span { color: #f97316; }
+    .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-links a {
+      text-decoration: none;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: 0.2s;
+      color: #555;
+      border: 2px solid transparent;
+    }
+    .nav-links a:hover { background: #f0f4ff; color: #4f46e5; }
+    .nav-links a.hl  { border-color: #f97316; color: #f97316; }
+    .nav-links a.cl  { border-color: #10b981; color: #10b981; }
+    .nav-links a.jl  { border-color: #eab308; color: #b45309; }
+    .nav-links a.hl:hover { background: #fff7ed; }
+    .nav-links a.cl:hover { background: #ecfdf5; }
+    .nav-links a.jl:hover { background: #fefce8; }
+
+    /* ── HERO ── */
+    #home {
+      text-align: center;
+      padding: 70px 20px 55px;
+      background: linear-gradient(135deg, #eef2ff, #fdf4ff, #fff7ed);
+      border-bottom: 2px dashed #c7d2fe;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: #e0e7ff;
+      color: #4f46e5;
+      padding: 5px 16px;
+      border-radius: 20px;
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    #home h1 {
+      font-size: clamp(1.9rem, 5vw, 3rem);
+      font-weight: 700;
+      color: #1e1b4b;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+    #home h1 .hl { color: #4f46e5; }
+    #home p.sub {
+      color: #6b7280;
+      font-size: 0.95rem;
+      margin-bottom: 32px;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.7;
+    }
+    .lang-cards { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+    .lang-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 24px 28px;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+      min-width: 130px;
+      border-top: 4px solid #e5e7eb;
+    }
+    .lang-card:hover { transform: translateY(-5px); box-shadow: 0 10px 24px rgba(0,0,0,0.12); }
+    .lang-card.html { border-top-color: #f97316; }
+    .lang-card.css  { border-top-color: #10b981; }
+    .lang-card.js   { border-top-color: #eab308; }
+    .lang-card .emoji { font-size: 2rem; display: block; margin-bottom: 6px; }
+    .lang-card .name  { font-weight: 700; font-size: 0.95rem; color: #1f2937; }
+    .lang-card .desc  { font-size: 0.72rem; color: #9ca3af; margin-top: 2px; }
+
+    /* ── SECTION ── */
+    .section { max-width: 1160px; margin: 0 auto; padding: 55px 22px; }
+    .section-title { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+    .section-title .icon { font-size: 1.8rem; }
+    .section-title h2 { font-size: 1.7rem; font-weight: 700; color: #1e1b4b; }
+    .section-subtitle { color: #6b7280; font-size: 0.88rem; margin-bottom: 30px; border-left: 3px solid #c7d2fe; padding-left: 12px; line-height: 1.6; }
+
+    /* ── SUB HEADING ── */
+    .sub-heading {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #374151;
+      margin: 36px 0 16px;
+      padding: 8px 16px;
+      background: #fff;
+      border-left: 4px solid #4f46e5;
+      border-radius: 0 8px 8px 0;
+      display: inline-block;
+    }
+    .sub-heading.orange { border-left-color: #f97316; }
+    .sub-heading.green  { border-left-color: #10b981; }
+    .sub-heading.yellow { border-left-color: #eab308; }
+
+    /* ── CARDS ── */
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 18px; }
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      border: 1px solid #e5e7eb;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .card:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.1); transform: translateY(-2px); }
+    .card .card-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 3px 10px;
+      border-radius: 10px;
+      margin-bottom: 9px;
+    }
+    .card-tag.html { background: #fff7ed; color: #ea580c; }
+    .card-tag.css  { background: #ecfdf5; color: #059669; }
+    .card-tag.js   { background: #fefce8; color: #92400e; }
+    .card h3 { font-size: 0.97rem; font-weight: 700; color: #111827; margin-bottom: 5px; }
+    .card p  { font-size: 0.82rem; color: #6b7280; line-height: 1.65; margin-bottom: 11px; }
+
+    pre {
+      background: #1e1b4b;
+      color: #e0e7ff;
+      padding: 13px 15px;
+      border-radius: 10px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.76rem;
+      overflow-x: auto;
+      line-height: 1.75;
+      white-space: pre;
+    }
+    .kw { color: #a5b4fc; }
+    .at { color: #67e8f9; }
+    .vl { color: #86efac; }
+    .st { color: #fde68a; }
+    .cm { color: #6b7280; font-style: italic; }
+    .fn { color: #f9a8d4; }
+    .nm { color: #86efac; }
+
+    .divider { border: none; border-top: 2px dashed #e5e7eb; margin: 0; }
+
+    .tip-box {
+      background: #fefce8;
+      border-left: 4px solid #eab308;
+      border-radius: 0 8px 8px 0;
+      padding: 9px 13px;
+      font-size: 0.8rem;
+      color: #78350f;
+      margin-top: 9px;
+    }
+    .tip-box strong { color: #92400e; }
+
+    footer {
+      background: #1e1b4b;
+      color: #a5b4fc;
+      text-align: center;
+      padding: 26px;
+      font-size: 0.85rem;
+    }
+    footer span { color: #f97316; }
+
+    @media (max-width: 600px) {
+      .cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════ NAVBAR ════════ -->
+<nav>
+  <div class="logo">Web Dev <span>Notes 📓</span></div>
+  <div class="nav-links">
+    <a href="#home">🏠 Home</a>
+    <a href="#html" class="hl">🏗️ HTML</a>
+    <a href="#css"  class="cl">🎨 CSS</a>
+    <a href="#js"   class="jl">⚡ JS</a>
+  </div>
+</nav>
+
+<!-- ════════ HOME ════════ -->
+<section id="home">
+  <div class="hero-badge">✏️ Complete Web Dev Study Notes(PADH LO CHAAHE KAHI SA CODE MILAGA ISI SA)</div>
+  <h1>Learn <span class="hl">HTML · CSS</span><br>&amp; JavaScript 🚀</h1>
+  <p class="sub">I HAVE DESCRIBE ALL THE CODES OF WEB~TECHONOLOGY IN THIS ,BE IT CSS,JAVA OR HTML😊</p>
+  <div class="lang-cards">
+    <a href="#html" class="lang-card html"><span class="emoji">🏗️</span><div class="name">HTML</div><div class="desc">Structure</div></a>
+    <a href="#css"  class="lang-card css"><span class="emoji">🎨</span><div class="name">CSS</div><div class="desc">Styling</div></a>
+    <a href="#js"   class="lang-card js"><span class="emoji">⚡</span><div class="name">JavaScript</div><div class="desc">Logic</div></a>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     HTML SECTION
+══════════════════════════════════════ -->
+<hr class="divider"/>
+<div id="html" class="section">
+  <div class="section-title"><span class="icon">🏗️</span><h2>HTML — Full Reference</h2></div>
+  <p class="section-subtitle">HTML = HyperText Markup Language. Webpage ka skeleton hai yeh. Har cheez yahan se start hoti hai! 🦴</p>
+
+  <!-- ── DOCUMENT STRUCTURE ── -->
+  <div class="sub-heading orange">📄 Document Structure Tags</div>
+  <div class="cards">
+
+    <div class="card">
+      <span class="card-tag html">DOCTYPE</span>
+      <h3>&lt;!DOCTYPE html&gt;</h3>
+      <p>Sabse pehle likhte hain. Browser ko batata hai yeh HTML5 document hai. Bina is ke old mode mein open hoga.</p>
+      <pre><span class="kw">&lt;!DOCTYPE html&gt;</span>
+<span class="cm">&lt;!-- Always first line! --&gt;</span></pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag html">ROOT</span>
+      <h3>&lt;html&gt;</h3>
+      <p>Poore page ka root element. Saara HTML iske andar hota hai. <b>lang</b> attribute se language set karo.</p>
+      <pre><span class="kw">&lt;html</span> <span class="at">lang</span>=<span class="st">"en"</span><span class="kw">&gt;</span>
+  ...
+<span class="kw">&lt;/html&gt;</span></pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag html">HEAD</span>
+      <h3>&lt;head&gt;</h3>
+      <p>Page ka metadata yahan hota hai — title, CSS link, meta tags, fonts. User ko dikhta nahi.</p>
+      <pre><span class="kw">&lt;head&gt;</span>
+  <span class="kw">&lt;title&gt;</span>Page Title<span class="kw">&lt;/title&gt;</span>
+  <span class="kw">&lt;link</span> <span class="at">rel</span>=<span class="st">"stylesheet"</span> <span class="at">href</span>=<span class="st">"style.css"</span><span class="kw">&gt;</span>
+<span class="kw">&lt;/head&gt;</span></pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag html">BODY</span>
+      <h3>&lt;body&gt;</h3>
+      <p>Jo kuch bhi browser mein dikhta hai — sab body ke andar hota hai. Yahan hi sara content likhte hain.</p>
+      <pre><span class="kw">&lt;body&gt;</span>
+  <span class="kw">&lt;h1&gt;</span>Hello World!<span class="kw">&lt;/h1&gt;</span>
+  <span class="kw">&lt;p&gt;</span>Mera pehla webpage!<span class="kw">&lt;/p&gt;</span>
+<span class="kw">&lt;/body&gt;</span></pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag html">META</span>
+      <h3>&lt;meta&gt; — All Attributes</h3>
+      <p>Page ke baare mein info — charset, viewport, description, author. SEO ke liye zaruri!</p>
+      <pre><span class="kw">&lt;meta</span> <span class="at">charset</span>=<span class="st">"UTF-8"</span><span class="kw">&gt;</span>
+<span class="kw">&lt;meta</span> <span class="at">name</span>=<span class="st">"viewport"</span>
+      <span class="at">content</span>=<span class="st">"width=device-width, initial-scale=1.0"</span><span class="kw">&gt;</span>
+<span class="kw">&lt;meta</span> <span class="at">name</span>=<span class="st">"description"</span> <span class="at">content</span>=<span class="st">"My page"</span><span class="kw">&gt;</span>
+<span class="kw">&lt;meta</span> <span class="at">name</span>=<span class="st">"author"</span>      <span class="at">content</span>=<span class="st">"Ahmed"</span><span class="kw">&gt;</span>
+<span class="kw">&lt;meta</span> <span class="at">name</span>=<span class="st">"keywords"</span>    <span class="at">content</span>=<span class="st">"html,css"</span><span class="kw">&gt;</span>
+<span class="kw">&lt;meta</span> <span class="at">http-equiv</span>=<span class="st">"refresh"</span> <span class="at">content</span>=<span class="st">"30"</span><span class="kw">&gt;</span></pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag html">TITLE & LINK</span>
+      <h3>&lt;title&gt; &amp; &lt;link&gt;</h3>
+      <p><b>title</b> = browser tab ka naam. <b>link</b> = CSS ya favicon attach karne ke liye.</p>
+      <pre><span class="kw">&lt;title&gt;</span>My Awesome Page<span class="kw">&lt;/title&gt;</span>
+
+<span class="cm">&lt;!-- CSS file link --&gt;</span>
+<span class="kw">&lt;link</span> <span class="at">rel</span>=<span class="st">"stylesheet"</span> <span class="at">href</span>=<span class="st">"style.css"</span><span class="kw">&gt;</span>
+
+<span class="cm">&lt;!-- Favicon (tab icon) --&gt;</span>
+<span class="kw">&lt;link</span> <span class="at">rel</span>=<span class="st">"icon"</span> <span class="at">href</span>=<span class="st">"favicon.ico"</span><span class="kw">&gt;</span>
+
+<span class="cm">&lt;!-- Google Font --&gt;</span>
+<span class="kw">&lt;link</span> <span class="at">href</span>=<span class="st">"fonts.googleapis.com/..."</span><span class="kw">&gt;</span></pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag html">SCRIPT & STYLE</span>
+      <h3>&lt;script&gt; &amp; &lt;style&gt;</h3>
+      <p><b>style</b> = internal CSS. <b>script</b> = JavaScript likhne ya link karne ke liye.</p>
+      <pre><span class="cm">&lt;!-- Internal CSS --&gt;</span>
+<span class="kw">&lt;style&gt;</span>
+  body { background: pink; }
+<span class="kw">&lt;/style&gt;</span>
+
+<span class="cm">&lt;!-- Inline JS --&gt;</span>
+<span class="kw">&lt;script&gt;</span>
+  alert("Hello!");
+<span class="kw">&lt;/script&gt;</span>
+
+<span class="cm">&lt;!-- External JS file --&gt;</span>
+<span class="kw">&lt;script</span> <span class="at">src</span>=<span class="st">"app.js"</span> <span class="at">defer</span><span class="kw">&gt;&lt;/script&gt;</span></pre>
+    </div>
+
+  </div>
+
+  <!-- ── HEADINGS & TEXT ── -->
+  <div class="sub-heading orange">✏️ Headings &amp; Text Tags</div>
+  <div class="cards">
+
+    <div class="card">
+      <span class="card-tag html">HEADINGS</span>
+      <h3>&lt;h1&gt; to &lt;h6&gt;</h3>
+      <p>6 levels of headings. h1 = most important (main title). h6 = smallest. Ek page mein sirf EK h1 hona chahiye!</p>
+      <pre><span class="kw">&lt;h1&gt;</span>Main Page Title<span class="kw">&lt;/h1&gt;</span>
+<span class="kw">&lt;h2&gt;</span>Section Heading<span class="kw">&lt;/h2&gt;</span>
+<span class="kw">&lt;h3&gt;</span>Sub-section<span class="kw">&lt;/h3&gt;</span>
+<span class="kw">&lt;h4&gt;</span>Sub-sub-section<span class="kw">&lt;/h4&gt;</span>
+<span class="kw">&lt;h5&gt;</span>Small heading<span class="kw">&lt;/h5&gt;</span>
+<span class="kw">&lt;h6&gt;</span>Smallest heading<span class="kw">&lt;/h6&gt;</span></pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag html">PARAGRAPH</span>
+      <h3>&lt;p&gt; Paragraph</h3>
+      <p>Normal text paragraph likhne ke liye. Block element hai, apni line pe aata hai.</p>
+      <pre><span class="kw">&lt;p&gt;</span>Yeh ek normal paragraph hai.<span class="kw">&lt;/p&gt;</span>
+<span class="kw">&lt;p&gt;</span>Yeh doosra paragraph hai.<span class="kw">&lt;/p&gt;</span>
+
+<span class="cm">&lt;!-- Attributes --&gt;</span>
+<span class="kw">&lt;p</span> <span class="at">title</span>=<span class="st">"Tooltip text"</span>
+   <span class="at">class</span>=<span class="st">"intro"</span>
+   <span class="at">id</span>=<span class="st">"first-para"</span><span class="kw">&gt;</span>
+  Text with attributes
+<span class="kw">&lt;/p&gt;</span></pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag html">TEXT FORMAT</span>
+      <h3>Text Formatting Tags</h3>
+      <p>Text ko bold, italic, underline, aur doosre styles dene ke liye.</p>
+      <pre><span class="kw">&lt;b&gt;</span>Bold text<span class="kw">&lt;/b&gt;</span>
+<span class="kw">&lt;strong&gt;</span>Important bold<span class="kw">&lt;/strong&gt;</span>
+<span class="kw">&lt;i&gt;</span>Italic text<span class="kw">&lt;/i&gt;</span>
+<span class="kw">&lt;em&gt;</span>Emphasized italic<span class="kw">&lt;/em&gt;</span>
+<span class="kw">&lt;u&gt;</span>Underlined<span class="kw">&lt;/u&gt;</span>
+<span class="kw">&lt;s&gt;</span>Strikethrough<span class="kw">&lt;/s&gt;</span>
+<span class="kw">&lt;mark&gt;</span>Highlighted text<span class="kw">&lt;/mark&gt;</span>
+<span class="kw">&lt;small&gt;</span>Small text<span class="kw">&lt;/small&gt;</span>
+<span class="kw">&lt;big&gt;</span>Big text<span class="kw">&lt;/big&gt;</span>
+<span class="kw">&lt;sup&gt;</span>x²<span class="kw">&lt;/sup&gt;</span>  <span class="kw">&lt;sub&gt;</span>H₂O<span class="kw">&lt;/sub&gt;</span></pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag html">LINE BREAKS</span>
+      <h3>&lt;br&gt; &amp; &lt;hr&gt;</h3>
+      <p><b>br</b> = line break (enter ki tarah). <b>hr</b> = horizontal divider line. Dono self-closing hain.</p>
+      <pre><span class="kw">&lt;p&gt;</span>Line one<span class="kw">&lt;br&gt;</span>Line two<span class="kw">&lt;/p&gt;</span>
+
+<span class="kw">&lt;hr&gt;</span>
+<span class="cm">&lt;!-- hr ke attributes --&gt;</span>
+<span class="kw">&lt;hr</span> <span class="at">width</span>=<span class="st">"50%"</span>
+     <span class="at">color</span>=<span class="st">"red"</span>
+     <span class="at">size</span>=<span class="st">"3"</span><span class="kw">&gt;</span></pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag html">QUOTE & CODE</span>
+      <h3>Quote &amp; Code Tags</h3>
+      <p>Quotes aur code snippets show karne ke liye special tags.</p>
+      <pre><span class="kw">&lt;blockquote&gt;</span>
+  "Yeh ek badi quote hai"
+<span class="kw">&lt;/blockquote&gt;</span>
+
+<span class="kw">&lt;q&gt;</span>Short inline quote<span class="kw">&lt;/q&gt;</span>
+
+<span class="kw">&lt;code&gt;</span>console.log("hi")<span class="kw">&lt;/code&gt;</span>
+
+<span class="kw">&lt;pre&gt;</span>
+  Pre-formatted
+    text with spaces
+<span class="kw">&lt;/pre&gt;</span>
+
+<span class="kw">&lt;kbd&gt;</span>Ctrl + C<span class="kw">&lt;/kbd&gt;</span></pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag html">SPAN & DIV</span>
+      <h3>&lt;span&gt; &amp; &lt;div&gt;</h3>
+      <p><b>div</b> = block container (puri line leta hai). <b>span</b> = inline container (sirf content ki width).</p>
+      <pre><span class="cm">&lt;!-- div: block level --&gt;</span>
+<span class="kw">&lt;div</span> <span class="at">class</span>=<span class="st">"card"</span> <span class="at">id</span>=<span class="st">"main"</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;p&gt;</span>Content inside div<span class="kw">&lt;/p&gt;</span>
+<span class="kw">&lt;/div&gt;</span>
+
+<span class="cm">&lt;!-- span: inline --&gt;</span>
+<span class="kw">&lt;p&gt;</span>My name is
+  <span class="kw">&lt;span</span> <span class="at">style</span>=<span class="st">"color:red"</span><span class="kw">&gt;</span>Ahmed<span class="kw">&lt;/span&gt;</span>!
+<span class="kw">&lt;/p&gt;</span></pre>
+    </div>
+
+  </div>
+
+  <!-- ── LINKS & MEDIA ── -->
+  <div class="sub-heading orange">🔗 Links &amp; Media Tags</div>
+  <div class="cards">
+
+    <div class="card">
+      <span class="card-tag html">ANCHOR</span>
+      <h3>&lt;a&gt; — All Attributes</h3>
+      <p>Links banane ke liye. href = destination. target = kahan khule. Bahut useful!</p>
+      <pre><span class="cm">&lt;!-- External link --&gt;</span>
+<span class="kw">&lt;a</span> <span class="at">href</span>=<span class="st">"https://google.com"</span>
+   <span class="at">target</span>=<span class="st">"_blank"</span>
+   <span class="at">rel</span>=<span class="st">"noopener noreferrer"</span>
+   <span class="at">title</span>=<span class="st">"Go to Google"</span><span class="kw">&gt;</span>Google<span class="kw">&lt;/a&gt;</span>
+
+<span class="cm">&lt;!-- Same page link --&gt;</span>
+<span class="kw">&lt;a</span> <span class="at">href</span>=<span class="st">"#about"</span><span class="kw">&gt;</span>Go to About<span class="kw">&lt;/a&gt;</span>
+
+<span class="cm">&lt;!-- Email link --&gt;</span>
+<span class="kw">&lt;a</span> <span class="at">href</span>=<span class="st">"mailto:me@email.com"</span><span class="kw">&gt;</span>Email Me<span class="kw">&lt;/a&gt;</span>
+
+<span class="cm">&lt;!-- Phone link --&gt;</span>
+<span class="kw">&lt;a</span> <span class="at">href</span>=<span class="st">"tel:+923001234567"</span><span class="kw">&gt;</span>Call Me<span class="kw">&lt;/a&gt;</span>
+
+<span class="cm">&lt;!-- Download link --&gt;</span>
+<span class="kw">&lt;a</span> <span class="at">href</span>=<span class="st">"file.pdf"</span> <span class="at">download</span><span class="kw">&gt;</span>Download<span class="kw">&lt;/a&gt;</span></pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag html">IMAGE</span>
+      <h3>&lt;img&gt; — All Attributes</h3>
+      <p>Images show karne ke liye. src = image path. alt = accessibility ke liye zaruri!</p>
+      <pre><span class="kw">&lt;img</span>
+  <span class="at">src</span>=<span class="st">"photo.jpg"</span>
+  <span class="at">alt</span>=<span class="st">"Description of image"</span>
+  <span class="at">width</span>=<span class="st">"400"</span>
+  <span class="at">height</span>=<span class="st">"300"</span>
+  <span class="at">title</span>=<span class="st">"Hover tooltip"</span>
+  <span class="at">loading</span>=<span class="st">"lazy"</span>
+  <span class="at">class</span>=<span class="st">"my-image"</span>
+  <span class="at">style</span>=<span class="st">"border-radius:10px"</span>
+<span class="kw">/&gt;</span>
+
+<span class="cm">&lt;!-- From internet --&gt;</span>
+<span class="kw">&lt;img</span> <span class="at">src</span>=<span class="st">"https://site.com/img.png"</span>
+     <span class="at">alt</span>=<span class="st">"Online image"</span><span class="kw">/&gt;</span></pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag html">VIDEO</span>
+      <h3>&lt;video&gt; Tag</h3>
+      <p>Video embed karne ke liye. Multiple source formats rakh sakte hain browser compatibility ke liye.</p>
+      <pre><span class="kw">&lt;video</span>
+  <span class="at">src</span>=<span class="st">"clip.mp4"</span>
+  <span class="at">width</span>=<span class="st">"640"</span>
+  <span class="at">height</span>=<span class="st">"360"</span>
+  <span class="at">controls</span>
+  <span class="at">autoplay</span>
+  <span class="at">loop</span>
+  <span class="at">muted</span>
+  <span class="at">poster</span>=<span class="st">"thumbnail.jpg"</span>
+<span class="kw">&gt;</span>
+  <span class="kw">&lt;source</span> <span class="at">src</span>=<span class="st">"clip.mp4"</span>  <span class="at">type</span>=<span class="st">"video/mp4"</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;source</span> <span class="at">src</span>=<span class="st">"clip.webm"</span> <span class="at">type</span>=<span class="st">"video/webm"</span><span class="kw">&gt;</span>
+  Your browser doesn't support video.
+<span class="kw">&lt;/video&gt;</span></pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag html">AUDIO</span>
+      <h3>&lt;audio&gt; Tag</h3>
+      <p>Audio/music play karne ke liye.</p>
+      <pre><span class="kw">&lt;audio</span>
+  <span class="at">controls</span>
+  <span class="at">autoplay</span>
+  <span class="at">loop</span>
+  <span class="at">muted</span>
+<span class="kw">&gt;</span>
+  <span class="kw">&lt;source</span> <span class="at">src</span>=<span class="st">"song.mp3"</span>  <span class="at">type</span>=<span class="st">"audio/mp3"</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;source</span> <span class="at">src</span>=<span class="st">"song.ogg"</span>  <span class="at">type</span>=<span class="st">"audio/ogg"</span><span class="kw">&gt;</span>
+  Your browser doesn't support audio.
+<span class="kw">&lt;/audio&gt;</span></pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag html">IFRAME</span>
+      <h3>&lt;iframe&gt; — Embed Pages</h3>
+      <p>Doosra webpage ya YouTube video embed karne ke liye.</p>
+      <pre><span class="cm">&lt;!-- YouTube embed --&gt;</span>
+<span class="kw">&lt;iframe</span>
+  <span class="at">src</span>=<span class="st">"https://www.youtube.com/embed/VIDEO_ID"</span>
+  <span class="at">width</span>=<span class="st">"560"</span>
+  <span class="at">height</span>=<span class="st">"315"</span>
+  <span class="at">title</span>=<span class="st">"YouTube video"</span>
+  <span class="at">frameborder</span>=<span class="st">"0"</span>
+  <span class="at">allowfullscreen</span>
+<span class="kw">&gt;&lt;/iframe&gt;</span>
+
+<span class="cm">&lt;!-- Google Maps --&gt;</span>
+<span class="kw">&lt;iframe</span> <span class="at">src</span>=<span class="st">"https://maps.google.com/..."</span><span class="kw">&gt;&lt;/iframe&gt;</span></pre>
+    </div>
+
+  </div>
+
+  <!-- ── LISTS ── -->
+  <div class="sub-heading orange">📋 List Tags</div>
+  <div class="cards">
+
+    <div class="card">
+      <span class="card-tag html">UNORDERED LIST</span>
+      <h3>&lt;ul&gt; — Bullet List</h3>
+      <p>Unordered = bullet points wali list. type attribute se bullet style change hota hai.</p>
+      <pre><span class="kw">&lt;ul</span> <span class="at">type</span>=<span class="st">"disc"</span><span class="kw">&gt;</span>   <span class="cm">&lt;!-- disc(default) --&gt;</span>
+  <span class="kw">&lt;li&gt;</span>HTML<span class="kw">&lt;/li&gt;</span>
+  <span class="kw">&lt;li&gt;</span>CSS<span class="kw">&lt;/li&gt;</span>
+  <span class="kw">&lt;li&gt;</span>JavaScript<span class="kw">&lt;/li&gt;</span>
+<span class="kw">&lt;/ul&gt;</span>
+
+<span class="kw">&lt;ul</span> <span class="at">type</span>=<span class="st">"circle"</span><span class="kw">&gt;</span>...
+<span class="kw">&lt;ul</span> <span class="at">type</span>=<span class="st">"square"</span><span class="kw">&gt;</span>...</pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag html">ORDERED LIST</span>
+      <h3>&lt;ol&gt; — Numbered List</h3>
+      <p>Ordered = numbered list. type se number style, start se kahan se shuru hoga.</p>
+      <pre><span class="kw">&lt;ol</span> <span class="at">type</span>=<span class="st">"1"</span> <span class="at">start</span>=<span class="st">"1"</span><span class="kw">&gt;</span>   <span class="cm">&lt;!-- 1,2,3 --&gt;</span>
+  <span class="kw">&lt;li&gt;</span>Step One<span class="kw">&lt;/li&gt;</span>
+  <span class="kw">&lt;li&gt;</span>Step Two<span class="kw">&lt;/li&gt;</span>
+<span class="kw">&lt;/ol&gt;</span>
+
+<span class="kw">&lt;ol</span> <span class="at">type</span>=<span class="st">"A"</span><span class="kw">&gt;</span>...   <span class="cm">&lt;!-- A,B,C --&gt;</span>
+<span class="kw">&lt;ol</span> <span class="at">type</span>=<span class="st">"a"</span><span class="kw">&gt;</span>...   <span class="cm">&lt;!-- a,b,c --&gt;</span>
+<span class="kw">&lt;ol</span> <span class="at">type</span>=<span class="st">"I"</span><span class="kw">&gt;</span>...   <span class="cm">&lt;!-- I,II,III --&gt;</span>
+<span class="kw">&lt;ol</span> <span class="at">type</span>=<span class="st">"i"</span><span class="kw">&gt;</span>...   <span class="cm">&lt;!-- i,ii,iii --&gt;</span></pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag html">DEFINITION LIST</span>
+      <h3>&lt;dl&gt; — Definition List</h3>
+      <p>Terms aur unki definitions ke liye. dt = term, dd = definition.</p>
+      <pre><span class="kw">&lt;dl&gt;</span>
+  <span class="kw">&lt;dt&gt;</span>HTML<span class="kw">&lt;/dt&gt;</span>
+  <span class="kw">&lt;dd&gt;</span>HyperText Markup Language<span class="kw">&lt;/dd&gt;</span>
+
+  <span class="kw">&lt;dt&gt;</span>CSS<span class="kw">&lt;/dt&gt;</span>
+  <span class="kw">&lt;dd&gt;</span>Cascading Style Sheets<span class="kw">&lt;/dd&gt;</span>
+
+  <span class="kw">&lt;dt&gt;</span>JS<span class="kw">&lt;/dt&gt;</span>
+  <span class="kw">&lt;dd&gt;</span>JavaScript<span class="kw">&lt;/dd&gt;</span>
+<span class="kw">&lt;/dl&gt;</span></pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag html">NESTED LIST</span>
+      <h3>Nested Lists</h3>
+      <p>List ke andar list! Ek li ke andar doosri ul ya ol daal sakte hain.</p>
+      <pre><span class="kw">&lt;ul&gt;</span>
+  <span class="kw">&lt;li&gt;</span>Frontend
+    <span class="kw">&lt;ul&gt;</span>
+      <span class="kw">&lt;li&gt;</span>HTML<span class="kw">&lt;/li&gt;</span>
+      <span class="kw">&lt;li&gt;</span>CSS<span class="kw">&lt;/li&gt;</span>
+    <span class="kw">&lt;/ul&gt;</span>
+  <span class="kw">&lt;/li&gt;</span>
+  <span class="kw">&lt;li&gt;</span>Backend
+    <span class="kw">&lt;ul&gt;</span>
+      <span class="kw">&lt;li&gt;</span>Python<span class="kw">&lt;/li&gt;</span>
+    <span class="kw">&lt;/ul&gt;</span>
+  <span class="kw">&lt;/li&gt;</span>
+<span class="kw">&lt;/ul&gt;</span></pre>
+    </div>
+
+  </div>
+
+  <!-- ── TABLES ── -->
+  <div class="sub-heading orange">📊 Table Tags</div>
+  <div class="cards">
+
+    <div class="card">
+      <span class="card-tag html">TABLE</span>
+      <h3>&lt;table&gt; — Full Structure</h3>
+      <p>Tabular data dikhane ke liye. thead, tbody, tfoot se properly organize karo.</p>
+      <pre><span class="kw">&lt;table</span> <span class="at">border</span>=<span class="st">"1"</span> <span class="at">cellpadding</span>=<span class="st">"8"</span>
+       <span class="at">cellspacing</span>=<span class="st">"0"</span> <span class="at">width</span>=<span class="st">"100%"</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;thead&gt;</span>
+    <span class="kw">&lt;tr&gt;</span>
+      <span class="kw">&lt;th&gt;</span>Name<span class="kw">&lt;/th&gt;</span>
+      <span class="kw">&lt;th&gt;</span>Marks<span class="kw">&lt;/th&gt;</span>
+    <span class="kw">&lt;/tr&gt;</span>
+  <span class="kw">&lt;/thead&gt;</span>
+  <span class="kw">&lt;tbody&gt;</span>
+    <span class="kw">&lt;tr&gt;</span>
+      <span class="kw">&lt;td&gt;</span>Ahmed<span class="kw">&lt;/td&gt;</span>
+      <span class="kw">&lt;td&gt;</span>95<span class="kw">&lt;/td&gt;</span>
+    <span class="kw">&lt;/tr&gt;</span>
+  <span class="kw">&lt;/tbody&gt;</span>
+  <span class="kw">&lt;tfoot&gt;</span>
+    <span class="kw">&lt;tr&gt;&lt;td&gt;</span>Total<span class="kw">&lt;/td&gt;&lt;td&gt;</span>95<span class="kw">&lt;/td&gt;&lt;/tr&gt;</span>
+  <span class="kw">&lt;/tfoot&gt;</span>
+<span class="kw">&lt;/table&gt;</span></pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag html">COLSPAN / ROWSPAN</span>
+      <h3>colspan &amp; rowspan</h3>
+      <p>Cells ko merge karne ke liye. colspan = columns merge, rowspan = rows merge.</p>
+      <pre><span class="kw">&lt;table</span> <span class="at">border</span>=<span class="st">"1"</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;tr&gt;</span>
+    <span class="cm">&lt;!-- 2 columns merge --&gt;</span>
+    <span class="kw">&lt;td</span> <span class="at">colspan</span>=<span class="st">"2"</span><span class="kw">&gt;</span>Big Cell<span class="kw">&lt;/td&gt;</span>
+  <span class="kw">&lt;/tr&gt;</span>
+  <span class="kw">&lt;tr&gt;</span>
+    <span class="cm">&lt;!-- 2 rows merge --&gt;</span>
+    <span class="kw">&lt;td</span> <span class="at">rowspan</span>=<span class="st">"2"</span><span class="kw">&gt;</span>Tall Cell<span class="kw">&lt;/td&gt;</span>
+    <span class="kw">&lt;td&gt;</span>Normal<span class="kw">&lt;/td&gt;</span>
+  <span class="kw">&lt;/tr&gt;</span>
+<span class="kw">&lt;/table&gt;</span></pre>
+    </div>
+
+  </div>
+
+  <!-- ── FORMS ── -->
+  <div class="sub-heading orange">📝 Form Tags</div>
+  <div class="cards">
+
+    <div class="card">
+      <span class="card-tag html">FORM</span>
+      <h3>&lt;form&gt; — Attributes</h3>
+      <p>User data collect karne ke liye. action = kahan bhejein, method = GET ya POST.</p>
+      <pre><span class="kw">&lt;form</span>
+  <span class="at">action</span>=<span class="st">"/submit"</span>
+  <span class="at">method</span>=<span class="st">"POST"</span>
+  <span class="at">enctype</span>=<span class="st">"multipart/form-data"</span>
+  <span class="at">autocomplete</span>=<span class="st">"on"</span>
+  <span class="at">novalidate</span>
+<span class="kw">&gt;</span>
+  ...form fields...
+<span class="kw">&lt;/form&gt;</span></pre>
+      <div class="tip-box"><strong>💡 Tip:</strong> File upload ke liye enctype="multipart/form-data" zaruri hai!</div>
+    </div>
+
+    <div class="card">
+      <span class="card-tag html">INPUT</span>
+      <h3>&lt;input&gt; — All Types</h3>
+      <p>Sabse important form element. type attribute se bahut kuch change hota hai!</p>
+      <pre><span class="kw">&lt;input</span> <span class="at">type</span>=<span class="st">"text"</span>     <span class="at">placeholder</span>=<span class="st">"Name"</span><span class="kw">/&gt;</span>
+<span class="kw">&lt;input</span> <span class="at">type</span>=<span class="st">"email"</span>    <span class="at">placeholder</span>=<span class="st">"Email"</span><span class="kw">/&gt;</span>
+<span class="kw">&lt;input</span> <span class="at">type</span>=<span class="st">"password"</span> <span class="at">placeholder</span>=<span class="st">"Pass"</span><span class="kw">/&gt;</span>
+<span class="kw">&lt;input</span> <span class="at">type</span>=<span class="st">"number"</span>   <span class="at">min</span>=<span class="st">"1"</span> <span class="at">max</span>=<span class="st">"100"</span><span class="kw">/&gt;</span>
+<span class="kw">&lt;input</span> <span class="at">type</span>=<span class="st">"date"</span><span class="kw">/&gt;</span>
+<span class="kw">&lt;input</span> <span class="at">type</span>=<span class="st">"time"</span><span class="kw">/&gt;</span>
+<span class="kw">&lt;input</span> <span class="at">type</span>=<span class="st">"color"</span><span class="kw">/&gt;</span>
+<span class="kw">&lt;input</span> <span class="at">type</span>=<span class="st">"range"</span>    <span class="at">min</span>=<span class="st">"0"</span> <span class="at">max</span>=<span class="st">"100"</span><span class="kw">/&gt;</span>
+<span class="kw">&lt;input</span> <span class="at">type</span>=<span class="st">"file"</span><span class="kw">/&gt;</span>
+<span class="kw">&lt;input</span> <span class="at">type</span>=<span class="st">"checkbox"</span> <span class="at">checked</span><span class="kw">/&gt;</span>
+<span class="kw">&lt;input</span> <span class="at">type</span>=<span class="st">"radio"</span>    <span class="at">name</span>=<span class="st">"gender"</span><span class="kw">/&gt;</span>
+<span class="kw">&lt;input</span> <span class="at">type</span>=<span class="st">"search"</span>   <span class="at">placeholder</span>=<span class="st">"Search"</span><span class="kw">/&gt;</span>
+<span class="kw">&lt;input</span> <span class="at">type</span>=<span class="st">"url"</span><span class="kw">/&gt;</span>
+<span class="kw">&lt;input</span> <span class="at">type</span>=<span class="st">"tel"</span><span class="kw">/&gt;</span>
+<span class="kw">&lt;input</span> <span class="at">type</span>=<span class="st">"hidden"</span>   <span class="at">value</span>=<span class="st">"secret"</span><span class="kw">/&gt;</span>
+<span class="kw">&lt;input</span> <span class="at">type</span>=<span class="st">"submit"</span>   <span class="at">value</span>=<span class="st">"Send"</span><span class="kw">/&gt;</span>
+<span class="kw">&lt;input</span> <span class="at">type</span>=<span class="st">"reset"</span>    <span class="at">value</span>=<span class="st">"Clear"</span><span class="kw">/&gt;</span>
+<span class="kw">&lt;input</span> <span class="at">type</span>=<span class="st">"image"</span>    <span class="at">src</span>=<span class="st">"btn.png"</span><span class="kw">/&gt;</span></pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag html">INPUT ATTRIBUTES</span>
+      <h3>Input Common Attributes</h3>
+      <p>Input elements ke important attributes jo commonly use hote hain.</p>
+      <pre><span class="kw">&lt;input</span>
+  <span class="at">type</span>=<span class="st">"text"</span>
+  <span class="at">name</span>=<span class="st">"username"</span>
+  <span class="at">id</span>=<span class="st">"username"</span>
+  <span class="at">value</span>=<span class="st">"default text"</span>
+  <span class="at">placeholder</span>=<span class="st">"Enter name"</span>
+  <span class="at">required</span>
+  <span class="at">disabled</span>
+  <span class="at">readonly</span>
+  <span class="at">maxlength</span>=<span class="st">"50"</span>
+  <span class="at">minlength</span>=<span class="st">"3"</span>
+  <span class="at">pattern</span>=<span class="st">"[A-Za-z]+"</span>
+  <span class="at">autocomplete</span>=<span class="st">"off"</span>
+  <span class="at">autofocus</span>
+<span class="kw">/&gt;</span></pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag html">TEXTAREA & SELECT</span>
+      <h3>&lt;textarea&gt; &amp; &lt;select&gt;</h3>
+      <p>Textarea = multiline text input. Select = dropdown menu.</p>
+      <pre><span class="cm">&lt;!-- Textarea --&gt;</span>
+<span class="kw">&lt;textarea</span>
+  <span class="at">name</span>=<span class="st">"message"</span>
+  <span class="at">rows</span>=<span class="st">"5"</span>
+  <span class="at">cols</span>=<span class="st">"40"</span>
+  <span class="at">placeholder</span>=<span class="st">"Type here..."</span>
+  <span class="at">required</span>
+<span class="kw">&gt;&lt;/textarea&gt;</span>
+
+<span class="cm">&lt;!-- Dropdown --&gt;</span>
+<span class="kw">&lt;select</span> <span class="at">name</span>=<span class="st">"city"</span> <span class="at">multiple</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;option</span> <span class="at">value</span>=<span class="st">""</span> <span class="at">disabled</span> <span class="at">selected</span><span class="kw">&gt;</span>Choose<span class="kw">&lt;/option&gt;</span>
+  <span class="kw">&lt;option</span> <span class="at">value</span>=<span class="st">"khi"</span><span class="kw">&gt;</span>Karachi<span class="kw">&lt;/option&gt;</span>
+  <span class="kw">&lt;option</span> <span class="at">value</span>=<span class="st">"lhr"</span><span class="kw">&gt;</span>Lahore<span class="kw">&lt;/option&gt;</span>
+<span class="kw">&lt;/select&gt;</span></pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag html">LABEL & BUTTON</span>
+      <h3>&lt;label&gt; &amp; &lt;button&gt;</h3>
+      <p>Label = input ke saath text. Button = clickable button.</p>
+      <pre><span class="cm">&lt;!-- Label links to input via for/id --&gt;</span>
+<span class="kw">&lt;label</span> <span class="at">for</span>=<span class="st">"name"</span><span class="kw">&gt;</span>Your Name:<span class="kw">&lt;/label&gt;</span>
+<span class="kw">&lt;input</span> <span class="at">type</span>=<span class="st">"text"</span> <span class="at">id</span>=<span class="st">"name"</span><span class="kw">/&gt;</span>
+
+<span class="cm">&lt;!-- Button types --&gt;</span>
+<span class="kw">&lt;button</span> <span class="at">type</span>=<span class="st">"submit"</span><span class="kw">&gt;</span>Submit Form<span class="kw">&lt;/button&gt;</span>
+<span class="kw">&lt;button</span> <span class="at">type</span>=<span class="st">"reset"</span><span class="kw">&gt;</span>Reset Form<span class="kw">&lt;/button&gt;</span>
+<span class="kw">&lt;button</span> <span class="at">type</span>=<span class="st">"button"</span>
+        <span class="at">onclick</span>=<span class="st">"myFunction()"</span><span class="kw">&gt;</span>Click Me<span class="kw">&lt;/button&gt;</span>
+<span class="kw">&lt;button</span> <span class="at">disabled</span><span class="kw">&gt;</span>Disabled Btn<span class="kw">&lt;/button&gt;</span></pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag html">FIELDSET</span>
+      <h3>&lt;fieldset&gt; &amp; &lt;legend&gt;</h3>
+      <p>Form fields ko group karne ke liye fieldset use karte hain, aur legend se title dete hain.</p>
+      <pre><span class="kw">&lt;fieldset&gt;</span>
+  <span class="kw">&lt;legend&gt;</span>Personal Info<span class="kw">&lt;/legend&gt;</span>
+
+  <span class="kw">&lt;label&gt;</span>Name:<span class="kw">&lt;/label&gt;</span>
+  <span class="kw">&lt;input</span> <span class="at">type</span>=<span class="st">"text"</span><span class="kw">/&gt;</span>
+
+  <span class="kw">&lt;label&gt;</span>Age:<span class="kw">&lt;/label&gt;</span>
+  <span class="kw">&lt;input</span> <span class="at">type</span>=<span class="st">"number"</span><span class="kw">/&gt;</span>
+<span class="kw">&lt;/fieldset&gt;</span></pre>
+    </div>
+
+  </div>
+
+  <!-- ── SEMANTIC TAGS ── -->
+  <div class="sub-heading orange">🏛️ Semantic / Layout Tags</div>
+  <div class="cards">
+
+    <div class="card">
+      <span class="card-tag html">SEMANTIC</span>
+      <h3>All Semantic Tags</h3>
+      <p>Meaningful structure tags. Google aur screen readers inhe zyada pasand karte hain!</p>
+      <pre><span class="kw">&lt;header&gt;</span>   Top / logo area      <span class="kw">&lt;/header&gt;</span>
+<span class="kw">&lt;nav&gt;</span>      Navigation links      <span class="kw">&lt;/nav&gt;</span>
+<span class="kw">&lt;main&gt;</span>     Main content area     <span class="kw">&lt;/main&gt;</span>
+<span class="kw">&lt;section&gt;</span>  Grouped section       <span class="kw">&lt;/section&gt;</span>
+<span class="kw">&lt;article&gt;</span>  Blog/news post        <span class="kw">&lt;/article&gt;</span>
+<span class="kw">&lt;aside&gt;</span>    Sidebar               <span class="kw">&lt;/aside&gt;</span>
+<span class="kw">&lt;footer&gt;</span>   Bottom of page        <span class="kw">&lt;/footer&gt;</span>
+<span class="kw">&lt;figure&gt;</span>   Image + caption       <span class="kw">&lt;/figure&gt;</span>
+<span class="kw">&lt;figcaption&gt;</span>Caption for figure<span class="kw">&lt;/figcaption&gt;</span>
+<span class="kw">&lt;details&gt;</span>  Expandable content    <span class="kw">&lt;/details&gt;</span>
+<span class="kw">&lt;summary&gt;</span>  Title for details     <span class="kw">&lt;/summary&gt;</span>
+<span class="kw">&lt;time&gt;</span>     Date/time             <span class="kw">&lt;/time&gt;</span>
+<span class="kw">&lt;address&gt;</span>  Contact info          <span class="kw">&lt;/address&gt;</span></pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag html">GLOBAL ATTRIBUTES</span>
+      <h3>Global Attributes (Sab Tags Pe)</h3>
+      <p>Yeh attributes KISI BHI HTML tag pe laga sakte hain.</p>
+      <pre><span class="kw">&lt;div</span>
+  <span class="at">class</span>=<span class="st">"box active"</span>    <span class="cm">/* CSS selector */</span>
+  <span class="at">id</span>=<span class="st">"main"</span>            <span class="cm">/* unique ID */</span>
+  <span class="at">style</span>=<span class="st">"color:red"</span>    <span class="cm">/* inline CSS */</span>
+  <span class="at">title</span>=<span class="st">"Tooltip"</span>      <span class="cm">/* hover tip */</span>
+  <span class="at">hidden</span>               <span class="cm">/* hide element */</span>
+  <span class="at">contenteditable</span>=<span class="st">"true"</span> <span class="cm">/* editable */</span>
+  <span class="at">draggable</span>=<span class="st">"true"</span>     <span class="cm">/* drag-drop */</span>
+  <span class="at">tabindex</span>=<span class="st">"1"</span>         <span class="cm">/* tab order */</span>
+  <span class="at">data-user</span>=<span class="st">"Ahmed"</span>    <span class="cm">/* custom data */</span>
+  <span class="at">lang</span>=<span class="st">"ur"</span>            <span class="cm">/* language */</span>
+  <span class="at">dir</span>=<span class="st">"rtl"</span>            <span class="cm">/* text dir */</span>
+  <span class="at">spellcheck</span>=<span class="st">"false"</span>  <span class="cm">/* spell check */</span>
+<span class="kw">&gt;&lt;/div&gt;</span></pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag html">DETAILS & SUMMARY</span>
+      <h3>&lt;details&gt; &amp; &lt;summary&gt;</h3>
+      <p>Click karo toh expand ho jata hai. Accordion/FAQ ke liye perfect — bina JS ke!</p>
+      <pre><span class="kw">&lt;details&gt;</span>
+  <span class="kw">&lt;summary&gt;</span>CSS kya hota hai?<span class="kw">&lt;/summary&gt;</span>
+  <span class="kw">&lt;p&gt;</span>
+    CSS = Cascading Style Sheets.
+    HTML ko style deta hai.
+  <span class="kw">&lt;/p&gt;</span>
+<span class="kw">&lt;/details&gt;</span>
+
+<span class="kw">&lt;details</span> <span class="at">open</span><span class="kw">&gt;</span>
+  <span class="cm">&lt;!-- open = already expanded --&gt;</span>
+  <span class="kw">&lt;summary&gt;</span>Already Open<span class="kw">&lt;/summary&gt;</span>
+  <span class="kw">&lt;p&gt;</span>Content visible by default<span class="kw">&lt;/p&gt;</span>
+<span class="kw">&lt;/details&gt;</span></pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag html">CANVAS & SVG</span>
+      <h3>&lt;canvas&gt; &amp; &lt;svg&gt;</h3>
+      <p>Graphics draw karne ke liye. Canvas = JS se draw. SVG = XML based vector graphics.</p>
+      <pre><span class="cm">&lt;!-- Canvas: JS se draw hota hai --&gt;</span>
+<span class="kw">&lt;canvas</span> <span class="at">id</span>=<span class="st">"myCanvas"</span>
+        <span class="at">width</span>=<span class="st">"400"</span>
+        <span class="at">height</span>=<span class="st">"200"</span><span class="kw">&gt;</span>
+<span class="kw">&lt;/canvas&gt;</span>
+
+<span class="cm">&lt;!-- SVG: shapes directly --&gt;</span>
+<span class="kw">&lt;svg</span> <span class="at">width</span>=<span class="st">"100"</span> <span class="at">height</span>=<span class="st">"100"</span><span class="kw">&gt;</span>
+  <span class="kw">&lt;circle</span> <span class="at">cx</span>=<span class="st">"50"</span> <span class="at">cy</span>=<span class="st">"50"</span>
+          <span class="at">r</span>=<span class="st">"40"</span> <span class="at">fill</span>=<span class="st">"orange"</span><span class="kw">/&gt;</span>
+  <span class="kw">&lt;rect</span> <span class="at">x</span>=<span class="st">"10"</span> <span class="at">y</span>=<span class="st">"10"</span>
+        <span class="at">width</span>=<span class="st">"80"</span> <span class="at">height</span>=<span class="st">"50"</span><span class="kw">/&gt;</span>
+<span class="kw">&lt;/svg&gt;</span></pre>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     CSS SECTION
+══════════════════════════════════════ -->
+<hr class="divider"/>
+<div id="css" class="section">
+  <div class="section-title"><span class="icon">🎨</span><h2>CSS — Full Reference</h2></div>
+  <p class="section-subtitle">CSS = Cascading Style Sheets. HTML ka look change karta hai. Bina CSS ke webpage bahut boring lagta hai! 👗</p>
+
+  <!-- ── HOW TO ADD ── -->
+  <div class="sub-heading green">📎 CSS Likhne Ke Tarike</div>
+  <div class="cards">
+
+    <div class="card">
+      <span class="card-tag css">EXTERNAL</span>
+      <h3>External CSS File (Best Way)</h3>
+      <p>Alag .css file banao aur head mein link karo. Sabse best tarika!</p>
+      <pre><span class="cm">&lt;!-- HTML file mein: --&gt;</span>
+<span class="kw">&lt;link</span> <span class="at">rel</span>=<span class="st">"stylesheet"</span> <span class="at">href</span>=<span class="st">"style.css"</span><span class="kw">&gt;</span>
+
+<span class="cm">/* style.css file mein: */</span>
+<span class="kw">body</span> {
+  <span class="at">background</span>: <span class="vl">white</span>;
+  <span class="at">font-family</span>: <span class="vl">Arial</span>;
+}
+<span class="kw">h1</span> { <span class="at">color</span>: <span class="vl">blue</span>; }</pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag css">INTERNAL & INLINE</span>
+      <h3>Internal &amp; Inline CSS</h3>
+      <p>Internal = style tag mein. Inline = directly element pe. Dono se bachna chahiye mostly.</p>
+      <pre><span class="cm">/* Internal — head mein */</span>
+<span class="kw">&lt;style&gt;</span>
+  p { color: green; font-size: 18px; }
+<span class="kw">&lt;/style&gt;</span>
+
+<span class="cm">/* Inline — element pe */</span>
+<span class="kw">&lt;p</span> <span class="at">style</span>=<span class="st">"color:green; font-size:18px"</span><span class="kw">&gt;</span>
+  Text here
+<span class="kw">&lt;/p&gt;</span></pre>
+    </div>
+
+  </div>
+
+  <!-- ── SELECTORS ── -->
+  <div class="sub-heading green">🎯 CSS Selectors</div>
+  <div class="cards">
+
+    <div class="card">
+      <span class="card-tag css">BASIC SELECTORS</span>
+      <h3>Basic Selectors</h3>
+      <p>Sabse zyada use hone wale selectors. Yeh ZARUR yaad rakhna!</p>
+      <pre><span class="kw">*</span>         { <span class="at">box-sizing</span>: <span class="vl">border-box</span>; } <span class="cm">/* all */</span>
+<span class="kw">p</span>         { <span class="at">color</span>: <span class="vl">blue</span>; }   <span class="cm">/* tag */</span>
+<span class="kw">.box</span>      { <span class="at">color</span>: <span class="vl">red</span>; }    <span class="cm">/* class */</span>
+<span class="kw">#navbar</span>   { <span class="at">color</span>: <span class="vl">green</span>; }  <span class="cm">/* id */</span>
+<span class="kw">h1, h2</span>    { <span class="at">color</span>: <span class="vl">pink</span>; }   <span class="cm">/* multiple */</span>
+<span class="kw">div p</span>     { <span class="at">color</span>: <span class="vl">gray</span>; }   <span class="cm">/* descendant */</span>
+<span class="kw">div > p</span>   { <span class="at">color</span>: <span class="vl">teal</span>; }   <span class="cm">/* direct child */</span>
+<span class="kw">h1 + p</span>    { <span class="at">color</span>: <span class="vl">navy</span>; }   <span class="cm">/* next sibling */</span>
+<span class="kw">h1 ~ p</span>    { <span class="at">color</span>: <span class="vl">lime</span>; }   <span class="cm">/* all siblings */</span></pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag css">PSEUDO-CLASSES</span>
+      <h3>Pseudo-classes</h3>
+      <p>Element ki state ke basis pe style karo — hover, focus, active, nth-child, etc.</p>
+      <pre><span class="kw">a:hover</span>           { <span class="at">color</span>: <span class="vl">red</span>; }
+<span class="kw">a:active</span>          { <span class="at">color</span>: <span class="vl">blue</span>; }
+<span class="kw">a:visited</span>         { <span class="at">color</span>: <span class="vl">purple</span>; }
+<span class="kw">input:focus</span>       { <span class="at">border</span>: <span class="vl">2px solid blue</span>; }
+<span class="kw">input:disabled</span>    { <span class="at">opacity</span>: <span class="vl">0.5</span>; }
+<span class="kw">input:checked</span>     { <span class="at">accent-color</span>: <span class="vl">green</span>; }
+<span class="kw">p:first-child</span>     { <span class="at">font-weight</span>: <span class="vl">bold</span>; }
+<span class="kw">p:last-child</span>      { <span class="at">color</span>: <span class="vl">gray</span>; }
+<span class="kw">p:nth-child(2)</span>    { <span class="at">color</span>: <span class="vl">orange</span>; }
+<span class="kw">p:nth-child(odd)</span>  { <span class="at">background</span>: <span class="vl">#eee</span>; }
+<span class="kw">p:nth-child(even)</span> { <span class="at">background</span>: <span class="vl">#fff</span>; }
+<span class="kw">li:first-of-type</span>  { <span class="at">color</span>: <span class="vl">green</span>; }
+<span class="kw">p:not(.special)</span>   { <span class="at">color</span>: <span class="vl">black</span>; }
+<span class="kw">:root</span>             { <span class="at">--color</span>: <span class="vl">red</span>; }</pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag css">PSEUDO-ELEMENTS</span>
+      <h3>Pseudo-elements</h3>
+      <p>Element ke kuch specific part ko style karo. Double colon :: use hota hai.</p>
+      <pre><span class="kw">p::first-line</span>   { <span class="at">font-weight</span>: <span class="vl">bold</span>; }
+<span class="kw">p::first-letter</span> { <span class="at">font-size</span>: <span class="vl">3rem</span>; <span class="at">color</span>: <span class="vl">red</span>; }
+
+<span class="cm">/* Content add karo bina HTML ke */</span>
+<span class="kw">h1::before</span> {
+  <span class="at">content</span>: <span class="st">"★ "</span>;
+  <span class="at">color</span>: <span class="vl">gold</span>;
+}
+<span class="kw">h1::after</span> {
+  <span class="at">content</span>: <span class="st">" ★"</span>;
+}
+
+<span class="cm">/* Text selection color */</span>
+<span class="kw">::selection</span> { <span class="at">background</span>: <span class="vl">yellow</span>; }
+
+<span class="cm">/* Placeholder style */</span>
+<span class="kw">input::placeholder</span> { <span class="at">color</span>: <span class="vl">gray</span>; }</pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag css">ATTRIBUTE SELECTORS</span>
+      <h3>Attribute Selectors</h3>
+      <p>HTML attributes ke basis pe select karo. Bahut powerful!</p>
+      <pre><span class="kw">a[href]</span>             { <span class="at">color</span>: <span class="vl">blue</span>; }
+<span class="kw">a[href="#"]</span>          { <span class="at">color</span>: <span class="vl">red</span>; }
+<span class="kw">input[type="text"]</span>   { <span class="at">border</span>: <span class="vl">1px solid</span>; }
+<span class="kw">input[type="email"]</span>  { <span class="at">background</span>: <span class="vl">#fff</span>; }
+
+<span class="cm">/* Contains word */</span>
+<span class="kw">a[class~="btn"]</span>      { <span class="at">padding</span>: <span class="vl">10px</span>; }
+
+<span class="cm">/* Starts with */</span>
+<span class="kw">a[href^="https"]</span>     { <span class="at">color</span>: <span class="vl">green</span>; }
+
+<span class="cm">/* Ends with */</span>
+<span class="kw">a[href$=".pdf"]</span>      { <span class="at">color</span>: <span class="vl">red</span>; }
+
+<span class="cm">/* Contains */</span>
+<span class="kw">a[href*="google"]</span>    { <span class="at">font-weight</span>: <span class="vl">bold</span>; }</pre>
+    </div>
+
+  </div>
+
+  <!-- ── BOX MODEL ── -->
+  <div class="sub-heading green">📦 Box Model &amp; Spacing</div>
+  <div class="cards">
+
+    <div class="card">
+      <span class="card-tag css">BOX MODEL</span>
+      <h3>Width, Height, Padding, Margin, Border</h3>
+      <p>Har element ek box hai: Content → Padding → Border → Margin.</p>
+      <pre><span class="kw">.box</span> {
+  <span class="at">width</span>: <span class="vl">300px</span>;           <span class="cm">/* content width */</span>
+  <span class="at">height</span>: <span class="vl">200px</span>;
+  <span class="at">min-width</span>: <span class="vl">100px</span>;
+  <span class="at">max-width</span>: <span class="vl">600px</span>;
+  <span class="at">min-height</span>: <span class="vl">50px</span>;
+  <span class="at">max-height</span>: <span class="vl">400px</span>;
+
+  <span class="at">padding</span>: <span class="vl">20px</span>;          <span class="cm">/* all sides */</span>
+  <span class="at">padding-top</span>: <span class="vl">10px</span>;
+  <span class="at">padding-right</span>: <span class="vl">20px</span>;
+  <span class="at">padding-bottom</span>: <span class="vl">10px</span>;
+  <span class="at">padding-left</span>: <span class="vl">20px</span>;
+  <span class="cm">/* shorthand: top right bottom left */</span>
+  <span class="at">padding</span>: <span class="vl">10px 20px 10px 20px</span>;
+  <span class="at">padding</span>: <span class="vl">10px 20px</span>;     <span class="cm">/* top/bot  left/right */</span>
+
+  <span class="at">margin</span>: <span class="vl">auto</span>;           <span class="cm">/* center element */</span>
+  <span class="at">margin-top</span>: <span class="vl">20px</span>;
+  <span class="at">margin-bottom</span>: <span class="vl">20px</span>;
+
+  <span class="at">box-sizing</span>: <span class="vl">border-box</span>; <span class="cm">/* include padding in width */</span>
+}</pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag css">BORDER</span>
+      <h3>Border Properties</h3>
+      <p>Element ke chaaron taraf border lagao. Bahut tarike hain!</p>
+      <pre><span class="kw">.box</span> {
+  <span class="at">border</span>: <span class="vl">2px solid black</span>;
+  <span class="at">border-top</span>: <span class="vl">3px dashed red</span>;
+  <span class="at">border-right</span>: <span class="vl">1px dotted blue</span>;
+  <span class="at">border-bottom</span>: <span class="vl">4px double green</span>;
+  <span class="at">border-left</span>: <span class="vl">none</span>;
+
+  <span class="cm">/* Border styles: */</span>
+  <span class="cm">/* solid, dashed, dotted, double, */</span>
+  <span class="cm">/* groove, ridge, inset, outset, none */</span>
+
+  <span class="at">border-radius</span>: <span class="vl">10px</span>;     <span class="cm">/* all corners */</span>
+  <span class="at">border-radius</span>: <span class="vl">50%</span>;      <span class="cm">/* circle! */</span>
+  <span class="at">border-radius</span>: <span class="vl">10px 0 10px 0</span>;
+
+  <span class="at">outline</span>: <span class="vl">2px solid orange</span>; <span class="cm">/* outside border */</span>
+  <span class="at">outline-offset</span>: <span class="vl">4px</span>;
+}</pre>
+    </div>
+
+  </div>
+
+  <!-- ── COLORS & BACKGROUNDS ── -->
+  <div class="sub-heading green">🌈 Colors &amp; Backgrounds</div>
+  <div class="cards">
+
+    <div class="card">
+      <span class="card-tag css">COLORS</span>
+      <h3>Color Values</h3>
+      <p>CSS mein color likhne ke bahut tarike hain.</p>
+      <pre><span class="kw">.el</span> {
+  <span class="at">color</span>: <span class="vl">red</span>;                    <span class="cm">/* name */</span>
+  <span class="at">color</span>: <span class="vl">#ff0000</span>;               <span class="cm">/* hex */</span>
+  <span class="at">color</span>: <span class="vl">#f00</span>;                  <span class="cm">/* short hex */</span>
+  <span class="at">color</span>: <span class="vl">rgb(255, 0, 0)</span>;        <span class="cm">/* rgb */</span>
+  <span class="at">color</span>: <span class="vl">rgba(255, 0, 0, 0.5)</span>; <span class="cm">/* + opacity */</span>
+  <span class="at">color</span>: <span class="vl">hsl(0, 100%, 50%)</span>;    <span class="cm">/* hsl */</span>
+  <span class="at">color</span>: <span class="vl">hsla(0,100%,50%, 0.5)</span>;
+  <span class="at">color</span>: <span class="vl">transparent</span>;
+  <span class="at">color</span>: <span class="vl">currentColor</span>;
+  <span class="at">color</span>: <span class="vl">inherit</span>;
+}</pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag css">BACKGROUND</span>
+      <h3>Background Properties</h3>
+      <p>Background colors, images, gradients — sab kuch!</p>
+      <pre><span class="kw">.el</span> {
+  <span class="at">background-color</span>: <span class="vl">#f0f4ff</span>;
+  <span class="at">background-image</span>: <span class="vl">url("bg.jpg")</span>;
+  <span class="at">background-size</span>: <span class="vl">cover</span>;     <span class="cm">/* cover, contain, auto, px */</span>
+  <span class="at">background-position</span>: <span class="vl">center center</span>;
+  <span class="at">background-repeat</span>: <span class="vl">no-repeat</span>;
+  <span class="at">background-attachment</span>: <span class="vl">fixed</span>; <span class="cm">/* parallax! */</span>
+  <span class="at">background-clip</span>: <span class="vl">border-box</span>;
+
+  <span class="cm">/* Gradients */</span>
+  <span class="at">background</span>: <span class="vl">linear-gradient(red, blue)</span>;
+  <span class="at">background</span>: <span class="vl">linear-gradient(135deg, #f97316, #4f46e5)</span>;
+  <span class="at">background</span>: <span class="vl">radial-gradient(circle, red, blue)</span>;
+
+  <span class="at">opacity</span>: <span class="vl">0.8</span>;  <span class="cm">/* 0 = invisible, 1 = visible */</span>
+}</pre>
+    </div>
+
+  </div>
+
+  <!-- ── TYPOGRAPHY ── -->
+  <div class="sub-heading green">✍️ Typography / Text</div>
+  <div class="cards">
+
+    <div class="card">
+      <span class="card-tag css">FONT</span>
+      <h3>Font Properties</h3>
+      <p>Text ka font, size, weight — sab control karo.</p>
+      <pre><span class="kw">p</span> {
+  <span class="at">font-family</span>: <span class="vl">'Poppins', Arial, sans-serif</span>;
+  <span class="at">font-size</span>: <span class="vl">18px</span>;         <span class="cm">/* px, rem, em, % */</span>
+  <span class="at">font-weight</span>: <span class="vl">bold</span>;       <span class="cm">/* 100-900 ya bold/normal */</span>
+  <span class="at">font-style</span>: <span class="vl">italic</span>;      <span class="cm">/* italic, normal, oblique */</span>
+  <span class="at">font-variant</span>: <span class="vl">small-caps</span>;
+
+  <span class="cm">/* Shorthand */</span>
+  <span class="at">font</span>: <span class="vl">italic bold 18px/1.6 'Poppins'</span>;
+}</pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag css">TEXT</span>
+      <h3>Text Properties</h3>
+      <p>Text alignment, spacing, decoration, transform — sab kuch.</p>
+      <pre><span class="kw">p</span> {
+  <span class="at">text-align</span>: <span class="vl">center</span>;       <span class="cm">/* left,right,center,justify */</span>
+  <span class="at">text-decoration</span>: <span class="vl">underline</span>;<span class="cm">/* none,line-through,overline */</span>
+  <span class="at">text-transform</span>: <span class="vl">uppercase</span>; <span class="cm">/* lowercase, capitalize */</span>
+  <span class="at">text-indent</span>: <span class="vl">30px</span>;
+  <span class="at">text-shadow</span>: <span class="vl">2px 2px 4px rgba(0,0,0,0.3)</span>;
+  <span class="at">text-overflow</span>: <span class="vl">ellipsis</span>;  <span class="cm">/* ... when overflow */</span>
+
+  <span class="at">line-height</span>: <span class="vl">1.6</span>;
+  <span class="at">letter-spacing</span>: <span class="vl">2px</span>;
+  <span class="at">word-spacing</span>: <span class="vl">5px</span>;
+  <span class="at">word-break</span>: <span class="vl">break-all</span>;
+  <span class="at">white-space</span>: <span class="vl">nowrap</span>;
+  <span class="at">overflow</span>: <span class="vl">hidden</span>;
+
+  <span class="cm">/* Truncate text with ... */</span>
+  <span class="at">white-space</span>: <span class="vl">nowrap</span>;
+  <span class="at">overflow</span>: <span class="vl">hidden</span>;
+  <span class="at">text-overflow</span>: <span class="vl">ellipsis</span>;
+}</pre>
+    </div>
+
+  </div>
+
+  <!-- ── DISPLAY & LAYOUT ── -->
+  <div class="sub-heading green">📐 Display &amp; Layout</div>
+  <div class="cards">
+
+    <div class="card">
+      <span class="card-tag css">DISPLAY</span>
+      <h3>display Property</h3>
+      <p>Element kaise dikhega — block, inline, flex, grid, none.</p>
+      <pre><span class="kw">.el</span> {
+  <span class="at">display</span>: <span class="vl">block</span>;          <span class="cm">/* full width */</span>
+  <span class="at">display</span>: <span class="vl">inline</span>;         <span class="cm">/* text flow mein */</span>
+  <span class="at">display</span>: <span class="vl">inline-block</span>;   <span class="cm">/* inline + width/height */</span>
+  <span class="at">display</span>: <span class="vl">flex</span>;           <span class="cm">/* flexbox */</span>
+  <span class="at">display</span>: <span class="vl">inline-flex</span>;
+  <span class="at">display</span>: <span class="vl">grid</span>;           <span class="cm">/* CSS grid */</span>
+  <span class="at">display</span>: <span class="vl">inline-grid</span>;
+  <span class="at">display</span>: <span class="vl">none</span>;           <span class="cm">/* hide completely */</span>
+  <span class="at">display</span>: <span class="vl">table</span>;
+  <span class="at">display</span>: <span class="vl">contents</span>;
+  <span class="at">visibility</span>: <span class="vl">hidden</span>;      <span class="cm">/* hide but space rakhta hai */</span>
+}</pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag css">POSITION</span>
+      <h3>position Property</h3>
+      <p>Element kahan baithega page pe. top, left, right, bottom se adjust karo.</p>
+      <pre><span class="kw">.el</span> {
+  <span class="at">position</span>: <span class="vl">static</span>;    <span class="cm">/* default */</span>
+  <span class="at">position</span>: <span class="vl">relative</span>;  <span class="cm">/* normal position se */</span>
+  <span class="at">position</span>: <span class="vl">absolute</span>;  <span class="cm">/* parent ke andar */</span>
+  <span class="at">position</span>: <span class="vl">fixed</span>;     <span class="cm">/* screen pe fixed */</span>
+  <span class="at">position</span>: <span class="vl">sticky</span>;    <span class="cm">/* scroll pe stick */</span>
+
+  <span class="at">top</span>: <span class="vl">10px</span>;
+  <span class="at">right</span>: <span class="vl">20px</span>;
+  <span class="at">bottom</span>: <span class="vl">0</span>;
+  <span class="at">left</span>: <span class="vl">50%</span>;
+  <span class="at">z-index</span>: <span class="vl">10</span>;     <span class="cm">/* layer order */</span>
+}</pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag css">FLEXBOX</span>
+      <h3>Flexbox — Complete Guide</h3>
+      <p>1D layout system. Row ya column mein items arrange karo easily!</p>
+      <pre><span class="cm">/* Container pe */</span>
+<span class="kw">.container</span> {
+  <span class="at">display</span>: <span class="vl">flex</span>;
+  <span class="at">flex-direction</span>: <span class="vl">row</span>;            <span class="cm">/* row, column, row-reverse */</span>
+  <span class="at">justify-content</span>: <span class="vl">center</span>;       <span class="cm">/* main axis */</span>
+  <span class="cm">/* flex-start, flex-end, center, */</span>
+  <span class="cm">/* space-between, space-around, space-evenly */</span>
+  <span class="at">align-items</span>: <span class="vl">center</span>;           <span class="cm">/* cross axis */</span>
+  <span class="cm">/* flex-start, flex-end, center, stretch, baseline */</span>
+  <span class="at">align-content</span>: <span class="vl">space-between</span>;  <span class="cm">/* multiple rows */</span>
+  <span class="at">flex-wrap</span>: <span class="vl">wrap</span>;               <span class="cm">/* nowrap, wrap-reverse */</span>
+  <span class="at">gap</span>: <span class="vl">16px</span>;
+  <span class="at">row-gap</span>: <span class="vl">20px</span>;
+  <span class="at">column-gap</span>: <span class="vl">10px</span>;
+}
+
+<span class="cm">/* Items pe */</span>
+<span class="kw">.item</span> {
+  <span class="at">flex</span>: <span class="vl">1</span>;                        <span class="cm">/* grow equally */</span>
+  <span class="at">flex-grow</span>: <span class="vl">2</span>;
+  <span class="at">flex-shrink</span>: <span class="vl">1</span>;
+  <span class="at">flex-basis</span>: <span class="vl">200px</span>;
+  <span class="at">align-self</span>: <span class="vl">flex-end</span>;
+  <span class="at">order</span>: <span class="vl">2</span>;                       <span class="cm">/* position change */</span>
+}</pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag css">CSS GRID</span>
+      <h3>CSS Grid — Complete Guide</h3>
+      <p>2D layout system. Rows AND columns dono control kar sakte ho!</p>
+      <pre><span class="cm">/* Container pe */</span>
+<span class="kw">.grid</span> {
+  <span class="at">display</span>: <span class="vl">grid</span>;
+  <span class="at">grid-template-columns</span>: <span class="vl">repeat(3, 1fr)</span>;
+  <span class="cm">/* 200px 1fr 2fr    -- fixed + flexible */</span>
+  <span class="cm">/* repeat(auto-fill, minmax(200px, 1fr)) */</span>
+  <span class="at">grid-template-rows</span>: <span class="vl">100px auto 100px</span>;
+  <span class="at">gap</span>: <span class="vl">20px</span>;
+  <span class="at">grid-template-areas</span>:
+    <span class="st">"header header"</span>
+    <span class="st">"sidebar main"</span>
+    <span class="st">"footer footer"</span>;
+  <span class="at">justify-items</span>: <span class="vl">center</span>;
+  <span class="at">align-items</span>: <span class="vl">center</span>;
+}
+
+<span class="cm">/* Items pe */</span>
+<span class="kw">.item</span> {
+  <span class="at">grid-column</span>: <span class="vl">1 / 3</span>;       <span class="cm">/* span from 1 to 3 */</span>
+  <span class="at">grid-column</span>: <span class="vl">span 2</span>;      <span class="cm">/* span 2 columns */</span>
+  <span class="at">grid-row</span>: <span class="vl">1 / 3</span>;
+  <span class="at">grid-area</span>: <span class="vl">header</span>;        <span class="cm">/* from template-areas */</span>
+  <span class="at">justify-self</span>: <span class="vl">start</span>;
+  <span class="at">align-self</span>: <span class="vl">end</span>;
+}</pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag css">OVERFLOW</span>
+      <h3>overflow &amp; float</h3>
+      <p>Content zyada ho jaye toh kya ho — overflow se control karo.</p>
+      <pre><span class="kw">.box</span> {
+  <span class="at">overflow</span>: <span class="vl">visible</span>;  <span class="cm">/* default — bahar nikal jaata hai */</span>
+  <span class="at">overflow</span>: <span class="vl">hidden</span>;   <span class="cm">/* chhupa do */</span>
+  <span class="at">overflow</span>: <span class="vl">scroll</span>;   <span class="cm">/* scrollbar hamesha */</span>
+  <span class="at">overflow</span>: <span class="vl">auto</span>;     <span class="cm">/* zaroorat pe scroll */</span>
+  <span class="at">overflow-x</span>: <span class="vl">hidden</span>;
+  <span class="at">overflow-y</span>: <span class="vl">scroll</span>;
+}
+
+<span class="cm">/* Float (old way) */</span>
+<span class="kw">img</span> { <span class="at">float</span>: <span class="vl">left</span>; }   <span class="cm">/* left, right, none */</span>
+<span class="kw">.clear</span> { <span class="at">clear</span>: <span class="vl">both</span>; }</pre>
+    </div>
+
+  </div>
+
+  <!-- ── EFFECTS & ANIMATIONS ── -->
+  <div class="sub-heading green">✨ Effects, Transform &amp; Animation</div>
+  <div class="cards">
+
+    <div class="card">
+      <span class="card-tag css">SHADOW</span>
+      <h3>box-shadow &amp; text-shadow</h3>
+      <p>Elements aur text pe shadow lagao.</p>
+      <pre><span class="kw">.card</span> {
+  <span class="cm">/* x  y  blur  spread  color */</span>
+  <span class="at">box-shadow</span>: <span class="vl">0 4px 12px rgba(0,0,0,0.15)</span>;
+  <span class="at">box-shadow</span>: <span class="vl">0 0 0 3px blue</span>;       <span class="cm">/* glow */</span>
+  <span class="at">box-shadow</span>: <span class="vl">inset 0 2px 4px #000</span>; <span class="cm">/* inner */</span>
+
+  <span class="cm">/* Multiple shadows */</span>
+  <span class="at">box-shadow</span>:
+    <span class="vl">0 2px 4px rgba(0,0,0,0.1)</span>,
+    <span class="vl">0 8px 16px rgba(0,0,0,0.1)</span>;
+}
+
+<span class="kw">h1</span> {
+  <span class="cm">/* x  y  blur  color */</span>
+  <span class="at">text-shadow</span>: <span class="vl">2px 2px 4px rgba(0,0,0,0.3)</span>;
+  <span class="at">text-shadow</span>: <span class="vl">0 0 10px blue</span>; <span class="cm">/* glow effect */</span>
+}</pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag css">TRANSFORM</span>
+      <h3>transform Property</h3>
+      <p>Move, rotate, scale, skew karo bina layout change kiye.</p>
+      <pre><span class="kw">.el</span> {
+  <span class="at">transform</span>: <span class="vl">translateX(50px)</span>;
+  <span class="at">transform</span>: <span class="vl">translateY(-20px)</span>;
+  <span class="at">transform</span>: <span class="vl">translate(50px, -20px)</span>;
+
+  <span class="at">transform</span>: <span class="vl">scale(1.5)</span>;       <span class="cm">/* bada karo */</span>
+  <span class="at">transform</span>: <span class="vl">scaleX(2)</span>;
+  <span class="at">transform</span>: <span class="vl">scale(0.5)</span>;       <span class="cm">/* chota karo */</span>
+
+  <span class="at">transform</span>: <span class="vl">rotate(45deg)</span>;
+  <span class="at">transform</span>: <span class="vl">rotate(-90deg)</span>;
+
+  <span class="at">transform</span>: <span class="vl">skewX(20deg)</span>;
+  <span class="at">transform</span>: <span class="vl">skewY(10deg)</span>;
+
+  <span class="cm">/* Multiple transforms */</span>
+  <span class="at">transform</span>: <span class="vl">translate(10px,20px) rotate(45deg) scale(1.2)</span>;
+
+  <span class="at">transform-origin</span>: <span class="vl">center center</span>;
+}</pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag css">TRANSITION</span>
+      <h3>transition Property</h3>
+      <p>Property change hone pe smooth animation. Hover effects ke liye must!</p>
+      <pre><span class="kw">.btn</span> {
+  <span class="at">background</span>: <span class="vl">blue</span>;
+  <span class="cm">/* property  duration  timing    delay */</span>
+  <span class="at">transition</span>: <span class="vl">all 0.3s ease 0s</span>;
+  <span class="at">transition</span>: <span class="vl">background 0.3s ease</span>;
+
+  <span class="cm">/* Multiple properties */</span>
+  <span class="at">transition</span>:
+    <span class="vl">background 0.3s ease</span>,
+    <span class="vl">transform 0.2s ease</span>,
+    <span class="vl">box-shadow 0.3s ease</span>;
+}
+<span class="kw">.btn:hover</span> {
+  <span class="at">background</span>: <span class="vl">red</span>;
+  <span class="at">transform</span>: <span class="vl">scale(1.05)</span>;
+
+  <span class="cm">/* Timing functions: */</span>
+  <span class="cm">/* ease, linear, ease-in, ease-out, */</span>
+  <span class="cm">/* ease-in-out, cubic-bezier(...) */</span>
+}</pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag css">ANIMATION</span>
+      <h3>@keyframes &amp; animation</h3>
+      <p>Custom animations banao! @keyframes se steps define karo.</p>
+      <pre><span class="cm">/* Step 1: Define animation */</span>
+<span class="kw">@keyframes</span> <span class="fn">bounce</span> {
+  <span class="vl">0%</span>   { <span class="at">transform</span>: <span class="vl">translateY(0)</span>; }
+  <span class="vl">50%</span>  { <span class="at">transform</span>: <span class="vl">translateY(-30px)</span>; }
+  <span class="vl">100%</span> { <span class="at">transform</span>: <span class="vl">translateY(0)</span>; }
+}
+
+<span class="kw">@keyframes</span> <span class="fn">fadeIn</span> {
+  <span class="vl">from</span> { <span class="at">opacity</span>: <span class="vl">0</span>; }
+  <span class="vl">to</span>   { <span class="at">opacity</span>: <span class="vl">1</span>; }
+}
+
+<span class="cm">/* Step 2: Apply animation */</span>
+<span class="kw">.el</span> {
+  <span class="at">animation-name</span>: <span class="vl">bounce</span>;
+  <span class="at">animation-duration</span>: <span class="vl">1s</span>;
+  <span class="at">animation-timing-function</span>: <span class="vl">ease</span>;
+  <span class="at">animation-delay</span>: <span class="vl">0.2s</span>;
+  <span class="at">animation-iteration-count</span>: <span class="vl">infinite</span>;
+  <span class="at">animation-direction</span>: <span class="vl">alternate</span>;
+  <span class="at">animation-fill-mode</span>: <span class="vl">both</span>;
+
+  <span class="cm">/* Shorthand */</span>
+  <span class="at">animation</span>: <span class="vl">bounce 1s ease 0.2s infinite alternate both</span>;
+}</pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag css">FILTER</span>
+      <h3>filter &amp; backdrop-filter</h3>
+      <p>Images aur elements pe Photoshop jaise effects lagao!</p>
+      <pre><span class="kw">img</span> {
+  <span class="at">filter</span>: <span class="vl">blur(4px)</span>;
+  <span class="at">filter</span>: <span class="vl">brightness(1.5)</span>;  <span class="cm">/* > 1 = brighter */</span>
+  <span class="at">filter</span>: <span class="vl">contrast(2)</span>;
+  <span class="at">filter</span>: <span class="vl">grayscale(100%)</span>;   <span class="cm">/* black and white */</span>
+  <span class="at">filter</span>: <span class="vl">sepia(80%)</span>;
+  <span class="at">filter</span>: <span class="vl">hue-rotate(90deg)</span>;
+  <span class="at">filter</span>: <span class="vl">invert(100%)</span>;
+  <span class="at">filter</span>: <span class="vl">saturate(2)</span>;
+  <span class="at">filter</span>: <span class="vl">drop-shadow(4px 4px 8px black)</span>;
+
+  <span class="cm">/* Multiple filters */</span>
+  <span class="at">filter</span>: <span class="vl">blur(2px) brightness(1.2) grayscale(50%)</span>;
+}
+
+<span class="kw">.glass</span> {
+  <span class="cm">/* Glass morphism effect */</span>
+  <span class="at">backdrop-filter</span>: <span class="vl">blur(10px)</span>;
+  <span class="at">background</span>: <span class="vl">rgba(255,255,255,0.2)</span>;
+}</pre>
+    </div>
+
+  </div>
+
+  <!-- ── RESPONSIVE ── -->
+  <div class="sub-heading green">📱 Responsive Design</div>
+  <div class="cards">
+
+    <div class="card">
+      <span class="card-tag css">MEDIA QUERIES</span>
+      <h3>@media Queries — Complete</h3>
+      <p>Different screen sizes ke liye alag styles. Mobile first approach best hai!</p>
+      <pre><span class="cm">/* Mobile first (default) */</span>
+<span class="kw">.box</span> { <span class="at">width</span>: <span class="vl">100%</span>; }
+
+<span class="cm">/* Tablet (481px+) */</span>
+<span class="kw">@media (min-width: 481px)</span> {
+  <span class="kw">.box</span> { <span class="at">width</span>: <span class="vl">50%</span>; }
+}
+
+<span class="cm">/* Laptop (768px+) */</span>
+<span class="kw">@media (min-width: 768px)</span> {
+  <span class="kw">.box</span> { <span class="at">width</span>: <span class="vl">33%</span>; }
+}
+
+<span class="cm">/* Desktop (1024px+) */</span>
+<span class="kw">@media (min-width: 1024px)</span> {
+  <span class="kw">.box</span> { <span class="at">width</span>: <span class="vl">25%</span>; }
+}
+
+<span class="cm">/* Large screens (1440px+) */</span>
+<span class="kw">@media (min-width: 1440px)</span> {
+  <span class="kw">.box</span> { <span class="at">max-width</span>: <span class="vl">1200px</span>; <span class="at">margin</span>: <span class="vl">auto</span>; }
+}
+
+<span class="cm">/* Print */</span>
+<span class="kw">@media print</span> {
+  <span class="kw">nav, footer</span> { <span class="at">display</span>: <span class="vl">none</span>; }
+}
+
+<span class="cm">/* Dark mode */</span>
+<span class="kw">@media (prefers-color-scheme: dark)</span> {
+  <span class="kw">body</span> { <span class="at">background</span>: <span class="vl">#000</span>; <span class="at">color</span>: <span class="vl">#fff</span>; }
+}
+
+<span class="cm">/* Landscape */</span>
+<span class="kw">@media (orientation: landscape)</span> { ... }</pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag css">CSS VARIABLES</span>
+      <h3>CSS Custom Properties (Variables)</h3>
+      <p>Values ek jagah define karo aur puri file mein use karo!</p>
+      <pre><span class="cm">/* Define in :root (global) */</span>
+<span class="kw">:root</span> {
+  <span class="at">--primary</span>: <span class="vl">#4f46e5</span>;
+  <span class="at">--secondary</span>: <span class="vl">#f97316</span>;
+  <span class="at">--text-dark</span>: <span class="vl">#1f2937</span>;
+  <span class="at">--font-size-base</span>: <span class="vl">16px</span>;
+  <span class="at">--border-radius</span>: <span class="vl">8px</span>;
+  <span class="at">--shadow</span>: <span class="vl">0 4px 12px rgba(0,0,0,0.1)</span>;
+}
+
+<span class="cm">/* Use with var() */</span>
+<span class="kw">.btn</span> {
+  <span class="at">background</span>: <span class="vl">var(--primary)</span>;
+  <span class="at">border-radius</span>: <span class="vl">var(--border-radius)</span>;
+  <span class="at">box-shadow</span>: <span class="vl">var(--shadow)</span>;
+  <span class="cm">/* Fallback value */</span>
+  <span class="at">color</span>: <span class="vl">var(--text, black)</span>;
+}
+
+<span class="cm">/* Override in specific section */</span>
+<span class="kw">.dark-theme</span> {
+  <span class="at">--primary</span>: <span class="vl">#818cf8</span>;
+}</pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag css">UNITS</span>
+      <h3>CSS Units</h3>
+      <p>Size likhne ke liye bahut tarike hain. Kab kaunsa use karna chahiye?</p>
+      <pre><span class="kw">.el</span> {
+  <span class="cm">/* Absolute units */</span>
+  <span class="at">width</span>: <span class="vl">200px</span>;       <span class="cm">/* pixels — most common */</span>
+  <span class="at">width</span>: <span class="vl">2cm</span>;         <span class="cm">/* centimeters */</span>
+  <span class="at">width</span>: <span class="vl">1in</span>;         <span class="cm">/* inches */</span>
+
+  <span class="cm">/* Relative units */</span>
+  <span class="at">font-size</span>: <span class="vl">1rem</span>;   <span class="cm">/* root element size (16px) */</span>
+  <span class="at">font-size</span>: <span class="vl">1.5em</span>;  <span class="cm">/* parent size × 1.5 */</span>
+  <span class="at">width</span>: <span class="vl">50%</span>;        <span class="cm">/* parent ka 50% */</span>
+  <span class="at">width</span>: <span class="vl">50vw</span>;       <span class="cm">/* viewport width ka 50% */</span>
+  <span class="at">height</span>: <span class="vl">100vh</span>;     <span class="cm">/* viewport height ka 100% */</span>
+  <span class="at">font-size</span>: <span class="vl">5vmin</span>;  <span class="cm">/* smaller of vw/vh */</span>
+  <span class="at">font-size</span>: <span class="vl">5vmax</span>;  <span class="cm">/* larger of vw/vh */</span>
+  <span class="at">width</span>: <span class="vl">1fr</span>;        <span class="cm">/* fraction (Grid only) */</span>
+  <span class="at">font-size</span>: <span class="vl">clamp(1rem, 2.5vw, 2rem)</span>; <span class="cm">/* responsive! */</span>
+}</pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag css">CURSOR & MISC</span>
+      <h3>cursor, pointer-events &amp; misc</h3>
+      <p>Chhoti lekin important CSS properties.</p>
+      <pre><span class="kw">.el</span> {
+  <span class="at">cursor</span>: <span class="vl">pointer</span>;    <span class="cm">/* hand icon */</span>
+  <span class="at">cursor</span>: <span class="vl">default</span>;    <span class="cm">/* arrow */</span>
+  <span class="at">cursor</span>: <span class="vl">not-allowed</span>;<span class="cm">/* banned circle */</span>
+  <span class="at">cursor</span>: <span class="vl">wait</span>;       <span class="cm">/* loading */</span>
+  <span class="at">cursor</span>: <span class="vl">grab</span>;       <span class="cm">/* dragging */</span>
+  <span class="at">cursor</span>: <span class="vl">crosshair</span>;  <span class="cm">/* + shape */</span>
+  <span class="at">cursor</span>: <span class="vl">text</span>;       <span class="cm">/* I-beam */</span>
+
+  <span class="at">pointer-events</span>: <span class="vl">none</span>;  <span class="cm">/* click disable */</span>
+  <span class="at">user-select</span>: <span class="vl">none</span>;     <span class="cm">/* text select disable */</span>
+  <span class="at">list-style</span>: <span class="vl">none</span>;      <span class="cm">/* bullet remove */</span>
+  <span class="at">resize</span>: <span class="vl">none</span>;          <span class="cm">/* textarea resize off */</span>
+  <span class="at">object-fit</span>: <span class="vl">cover</span>;    <span class="cm">/* img/video fit */</span>
+  <span class="at">aspect-ratio</span>: <span class="vl">16 / 9</span>;
+}</pre>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════
+     JAVASCRIPT SECTION
+══════════════════════════════════════ -->
+<hr class="divider"/>
+<div id="js" class="section">
+  <div class="section-title"><span class="icon">⚡</span><h2>JavaScript — Full Reference</h2></div>
+  <p class="section-subtitle">JavaScript = webpage ka brain 🧠. Click, hover, data load, animation — sab JS se hota hai!</p>
+
+  <!-- ── BASICS ── -->
+  <div class="sub-heading yellow">🧱 Basics</div>
+  <div class="cards">
+
+    <div class="card">
+      <span class="card-tag js">VARIABLES</span>
+      <h3>var, let, const</h3>
+      <p>Data store karne ke liye variables. <b>const</b> = nahi badlega. <b>let</b> = badal sakta hai.</p>
+      <pre><span class="kw">const</span> name = <span class="st">"Ahmed"</span>;      <span class="cm">// can't reassign</span>
+<span class="kw">let</span>   age  = <span class="vl">20</span>;           <span class="cm">// can reassign</span>
+<span class="kw">var</span>   city = <span class="st">"Karachi"</span>;    <span class="cm">// old, avoid</span>
+
+<span class="cm">// Data types</span>
+<span class="kw">const</span> num    = <span class="vl">42</span>;
+<span class="kw">const</span> dec    = <span class="vl">3.14</span>;
+<span class="kw">const</span> str    = <span class="st">"Hello"</span>;
+<span class="kw">const</span> bool   = <span class="vl">true</span>;          <span class="cm">// false</span>
+<span class="kw">const</span> arr    = [<span class="vl">1</span>, <span class="vl">2</span>, <span class="vl">3</span>];
+<span class="kw">const</span> obj    = { name: <span class="st">"Ali"</span> };
+<span class="kw">const</span> nul    = <span class="vl">null</span>;
+<span class="kw">let</span>   undef;               <span class="cm">// undefined
+typeof name   // "string"
+typeof 42     // "number"
+typeof true   // "boolean"
+typeof []     // "object"
+typeof null   // "object"</span></pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag js">OPERATORS</span>
+      <h3>Operators</h3>
+      <p>Arithmetic, comparison, logical — sab operators.</p>
+      <pre><span class="cm">// Arithmetic</span>
+<span class="vl">5</span> + <span class="vl">3</span>   <span class="cm">// 8</span>
+<span class="vl">5</span> - <span class="vl">3</span>   <span class="cm">// 2</span>
+<span class="vl">5</span> * <span class="vl">3</span>   <span class="cm">// 15</span>
+<span class="vl">10</span> / <span class="vl">2</span>  <span class="cm">// 5</span>
+<span class="vl">10</span> % <span class="vl">3</span>  <span class="cm">// 1 (remainder)</span>
+<span class="vl">2</span> ** <span class="vl">3</span>  <span class="cm">// 8 (power)</span>
+
+<span class="cm">// Comparison</span>
+<span class="vl">5</span> == <span class="st">"5"</span>   <span class="cm">// true  (loose)</span>
+<span class="vl">5</span> === <span class="st">"5"</span>  <span class="cm">// false (strict) ← use this!</span>
+<span class="vl">5</span> != <span class="vl">3</span>     <span class="cm">// true</span>
+<span class="vl">5</span> !== <span class="st">"5"</span> <span class="cm">// true</span>
+<span class="vl">5</span> > <span class="vl">3</span>      <span class="cm">// true</span>
+<span class="vl">5</span> >= <span class="vl">5</span>     <span class="cm">// true</span>
+
+<span class="cm">// Logical</span>
+<span class="vl">true</span> && <span class="vl">false</span>  <span class="cm">// false (AND)</span>
+<span class="vl">true</span> || <span class="vl">false</span>  <span class="cm">// true  (OR)</span>
+!<span class="vl">true</span>          <span class="cm">// false (NOT)</span>
+
+<span class="cm">// Assignment</span>
+<span class="kw">let</span> x = <span class="vl">5</span>;
+x += <span class="vl">3</span>;  <span class="cm">// x = x + 3 = 8</span>
+x -= <span class="vl">2</span>;  <span class="cm">// x = 6</span>
+x++;      <span class="cm">// x = 7</span>
+x--;      <span class="cm">// x = 6</span></pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag js">OUTPUT</span>
+      <h3>Output Methods</h3>
+      <p>JS se output dikhane ke tarike.</p>
+      <pre><span class="cm">// Browser console (F12)</span>
+console.<span class="fn">log</span>(<span class="st">"Hello World!"</span>);
+console.<span class="fn">log</span>(name, age, arr);
+console.<span class="fn">warn</span>(<span class="st">"Warning!"</span>);
+console.<span class="fn">error</span>(<span class="st">"Error!"</span>);
+console.<span class="fn">table</span>([{ name: <span class="st">"Ali"</span> }]);
+console.<span class="fn">clear</span>();
+
+<span class="cm">// Popup dialogs</span>
+<span class="fn">alert</span>(<span class="st">"Message!"</span>);
+<span class="kw">const</span> ans    = <span class="fn">prompt</span>(<span class="st">"Name?"</span>);
+<span class="kw">const</span> result = <span class="fn">confirm</span>(<span class="st">"Are you sure?"</span>);
+
+<span class="cm">// To HTML page</span>
+document.write(<span class="st">"Hello!"</span>);
+document.<span class="fn">getElementById</span>(<span class="st">"output"</span>).textContent = <span class="st">"Hi"</span>;</pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag js">STRING METHODS</span>
+      <h3>String Methods</h3>
+      <p>String (text) ke saath kaam karne ke methods.</p>
+      <pre><span class="kw">const</span> str = <span class="st">"Hello World"</span>;
+
+str.length;              <span class="cm">// 11</span>
+str.<span class="fn">toUpperCase</span>();      <span class="cm">// "HELLO WORLD"</span>
+str.<span class="fn">toLowerCase</span>();      <span class="cm">// "hello world"</span>
+str.<span class="fn">trim</span>();            <span class="cm">// remove spaces</span>
+str.<span class="fn">includes</span>(<span class="st">"World"</span>); <span class="cm">// true</span>
+str.<span class="fn">startsWith</span>(<span class="st">"Hello"</span>);<span class="cm">// true</span>
+str.<span class="fn">endsWith</span>(<span class="st">"d"</span>);     <span class="cm">// true</span>
+str.<span class="fn">indexOf</span>(<span class="st">"o"</span>);      <span class="cm">// 4</span>
+str.<span class="fn">slice</span>(<span class="vl">0</span>, <span class="vl">5</span>);       <span class="cm">// "Hello"</span>
+str.<span class="fn">replace</span>(<span class="st">"World"</span>, <span class="st">"JS"</span>); <span class="cm">// "Hello JS"</span>
+str.<span class="fn">split</span>(<span class="st">" "</span>);         <span class="cm">// ["Hello","World"]</span>
+str.<span class="fn">repeat</span>(<span class="vl">3</span>);          <span class="cm">// "Hello WorldHello World..."</span>
+str.<span class="fn">charAt</span>(<span class="vl">0</span>);          <span class="cm">// "H"</span>
+str[<span class="vl">0</span>];                 <span class="cm">// "H"</span>
+
+<span class="cm">// Template literals</span>
+<span class="kw">const</span> msg = <span class="st">`Hello ${name}, age ${age}!`</span>;
+<span class="kw">const</span> multi = <span class="st">`Line 1
+Line 2
+Line 3`</span>;</pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag js">NUMBER METHODS</span>
+      <h3>Number Methods &amp; Math</h3>
+      <p>Numbers ke saath kaam karne ke methods.</p>
+      <pre><span class="cm">// Number methods</span>
+<span class="kw">const</span> n = <span class="vl">3.14159</span>;
+n.<span class="fn">toFixed</span>(<span class="vl">2</span>);       <span class="cm">// "3.14" (string)</span>
+n.<span class="fn">toString</span>();      <span class="cm">// "3.14159"</span>
+Number.<span class="fn">parseInt</span>(<span class="st">"42px"</span>);  <span class="cm">// 42</span>
+Number.<span class="fn">parseFloat</span>(<span class="st">"3.14"</span>); <span class="cm">// 3.14</span>
+Number.<span class="fn">isNaN</span>(<span class="vl">NaN</span>);         <span class="cm">// true</span>
+Number.<span class="fn">isInteger</span>(<span class="vl">5</span>);       <span class="cm">// true</span>
+<span class="fn">parseInt</span>(<span class="st">"100"</span>, <span class="vl">10</span>);        <span class="cm">// 100</span>
+
+<span class="cm">// Math object</span>
+Math.<span class="fn">round</span>(<span class="vl">4.6</span>);  <span class="cm">// 5</span>
+Math.<span class="fn">floor</span>(<span class="vl">4.9</span>);  <span class="cm">// 4</span>
+Math.<span class="fn">ceil</span>(<span class="vl">4.1</span>);   <span class="cm">// 5</span>
+Math.<span class="fn">abs</span>(-<span class="vl">5</span>);     <span class="cm">// 5</span>
+Math.<span class="fn">max</span>(<span class="vl">1</span>,<span class="vl">5</span>,<span class="vl">3</span>);  <span class="cm">// 5</span>
+Math.<span class="fn">min</span>(<span class="vl">1</span>,<span class="vl">5</span>,<span class="vl">3</span>);  <span class="cm">// 1</span>
+Math.<span class="fn">pow</span>(<span class="vl">2</span>, <span class="vl">10</span>);  <span class="cm">// 1024</span>
+Math.<span class="fn">sqrt</span>(<span class="vl">16</span>);   <span class="cm">// 4</span>
+Math.<span class="fn">random</span>();   <span class="cm">// 0 to 1</span>
+Math.PI;          <span class="cm">// 3.14159...</span>
+
+<span class="cm">// Random number 1-100:</span>
+Math.<span class="fn">floor</span>(Math.<span class="fn">random</span>() * <span class="vl">100</span>) + <span class="vl">1</span>;</pre>
+    </div>
+
+  </div>
+
+  <!-- ── CONTROL FLOW ── -->
+  <div class="sub-heading yellow">🔀 Control Flow</div>
+  <div class="cards">
+
+    <div class="card">
+      <span class="card-tag js">IF/ELSE</span>
+      <h3>if, else if, else</h3>
+      <p>Condition ke basis pe code run karo.</p>
+      <pre><span class="kw">const</span> marks = <span class="vl">75</span>;
+
+<span class="kw">if</span> (marks >= <span class="vl">90</span>) {
+  console.<span class="fn">log</span>(<span class="st">"A Grade 🎉"</span>);
+} <span class="kw">else if</span> (marks >= <span class="vl">80</span>) {
+  console.<span class="fn">log</span>(<span class="st">"B Grade 👍"</span>);
+} <span class="kw">else if</span> (marks >= <span class="vl">70</span>) {
+  console.<span class="fn">log</span>(<span class="st">"C Grade 🙂"</span>);
+} <span class="kw">else</span> {
+  console.<span class="fn">log</span>(<span class="st">"Study more 📚"</span>);
+}
+
+<span class="cm">// Ternary (shortcut)</span>
+<span class="kw">const</span> grade = marks >= <span class="vl">50</span> ? <span class="st">"Pass"</span> : <span class="st">"Fail"</span>;
+
+<span class="cm">// Nullish coalescing</span>
+<span class="kw">const</span> name = user?.name ?? <span class="st">"Guest"</span>;</pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag js">SWITCH</span>
+      <h3>switch Statement</h3>
+      <p>Multiple exact values check karne ke liye if-else se behtar hai switch.</p>
+      <pre><span class="kw">const</span> day = <span class="st">"Monday"</span>;
+
+<span class="kw">switch</span> (day) {
+  <span class="kw">case</span> <span class="st">"Monday"</span>:
+    console.<span class="fn">log</span>(<span class="st">"Start of week 😩"</span>);
+    <span class="kw">break</span>;
+  <span class="kw">case</span> <span class="st">"Friday"</span>:
+    console.<span class="fn">log</span>(<span class="st">"TGIF! 🎉"</span>);
+    <span class="kw">break</span>;
+  <span class="kw">case</span> <span class="st">"Saturday"</span>:
+  <span class="kw">case</span> <span class="st">"Sunday"</span>:
+    console.<span class="fn">log</span>(<span class="st">"Weekend! 😎"</span>);
+    <span class="kw">break</span>;
+  <span class="kw">default</span>:
+    console.<span class="fn">log</span>(<span class="st">"Regular day"</span>);
+}</pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag js">LOOPS</span>
+      <h3>for, while, do-while</h3>
+      <p>Code baar baar repeat karo loops se.</p>
+      <pre><span class="cm">// for loop</span>
+<span class="kw">for</span> (<span class="kw">let</span> i = <span class="vl">0</span>; i < <span class="vl">5</span>; i++) {
+  console.<span class="fn">log</span>(i);
+}
+
+<span class="cm">// while loop</span>
+<span class="kw">let</span> i = <span class="vl">0</span>;
+<span class="kw">while</span> (i < <span class="vl">5</span>) {
+  console.<span class="fn">log</span>(i);
+  i++;
+}
+
+<span class="cm">// do-while (pehle chalega, phir check)</span>
+<span class="kw">let</span> j = <span class="vl">0</span>;
+<span class="kw">do</span> {
+  console.<span class="fn">log</span>(j);
+  j++;
+} <span class="kw">while</span> (j < <span class="vl">5</span>);
+
+<span class="cm">// for...of (arrays)</span>
+<span class="kw">for</span> (<span class="kw">const</span> fruit <span class="kw">of</span> fruits) {
+  console.<span class="fn">log</span>(fruit);
+}
+
+<span class="cm">// for...in (objects)</span>
+<span class="kw">for</span> (<span class="kw">const</span> key <span class="kw">in</span> obj) {
+  console.<span class="fn">log</span>(key, obj[key]);
+}
+
+<span class="cm">// break and continue</span>
+<span class="kw">if</span> (i === <span class="vl">3</span>) <span class="kw">break</span>;     <span class="cm">// loop stop</span>
+<span class="kw">if</span> (i === <span class="vl">2</span>) <span class="kw">continue</span>;  <span class="cm">// skip</span></pre>
+    </div>
+
+  </div>
+
+  <!-- ── FUNCTIONS ── -->
+  <div class="sub-heading yellow">⚙️ Functions</div>
+  <div class="cards">
+
+    <div class="card">
+      <span class="card-tag js">FUNCTIONS</span>
+      <h3>Function Types</h3>
+      <p>Functions = reusable code blocks. Bahut tarike hain likhne ke!</p>
+      <pre><span class="cm">// 1. Function Declaration</span>
+<span class="kw">function</span> <span class="fn">greet</span>(name) {
+  <span class="kw">return</span> <span class="st">"Hello, "</span> + name;
+}
+
+<span class="cm">// 2. Function Expression</span>
+<span class="kw">const</span> <span class="fn">greet</span> = <span class="kw">function</span>(name) {
+  <span class="kw">return</span> <span class="st">"Hello, "</span> + name;
+};
+
+<span class="cm">// 3. Arrow Function</span>
+<span class="kw">const</span> <span class="fn">greet</span> = (name) => <span class="st">"Hello, "</span> + name;
+
+<span class="cm">// 4. Arrow with body</span>
+<span class="kw">const</span> <span class="fn">add</span> = (a, b) => {
+  <span class="kw">const</span> result = a + b;
+  <span class="kw">return</span> result;
+};
+
+<span class="cm">// 5. Default parameters</span>
+<span class="kw">function</span> <span class="fn">msg</span>(text = <span class="st">"Hello!"</span>) {
+  console.<span class="fn">log</span>(text);
+}
+
+<span class="cm">// 6. Rest parameters</span>
+<span class="kw">function</span> <span class="fn">sum</span>(...nums) {
+  <span class="kw">return</span> nums.<span class="fn">reduce</span>((a, b) => a + b);
+}
+<span class="fn">sum</span>(<span class="vl">1</span>, <span class="vl">2</span>, <span class="vl">3</span>, <span class="vl">4</span>); <span class="cm">// 10</span>
+
+<span class="cm">// 7. IIFE (runs immediately)</span>
+(<span class="kw">function</span>() {
+  console.<span class="fn">log</span>(<span class="st">"I run immediately!"</span>);
+})();</pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag js">SCOPE & HOISTING</span>
+      <h3>Scope, Hoisting &amp; Closure</h3>
+      <p>Variable kahan accessible hai — scope se decide hota hai.</p>
+      <pre><span class="cm">// Global scope</span>
+<span class="kw">const</span> global = <span class="st">"I'm everywhere"</span>;
+
+<span class="kw">function</span> <span class="fn">outer</span>() {
+  <span class="kw">const</span> outer = <span class="st">"I'm in outer"</span>;
+
+  <span class="kw">function</span> <span class="fn">inner</span>() {
+    <span class="kw">const</span> inner = <span class="st">"I'm in inner"</span>;
+    console.<span class="fn">log</span>(global);   <span class="cm">// ✅ works</span>
+    console.<span class="fn">log</span>(outer);   <span class="cm">// ✅ works</span>
+    console.<span class="fn">log</span>(inner);   <span class="cm">// ✅ works</span>
+  }
+  <span class="cm">// console.log(inner); // ❌ Error!</span>
+}
+
+<span class="cm">// Closure example</span>
+<span class="kw">function</span> <span class="fn">counter</span>() {
+  <span class="kw">let</span> count = <span class="vl">0</span>;
+  <span class="kw">return</span> () => ++count;
+}
+<span class="kw">const</span> inc = <span class="fn">counter</span>();
+<span class="fn">inc</span>(); <span class="cm">// 1</span>
+<span class="fn">inc</span>(); <span class="cm">// 2</span></pre>
+    </div>
+
+  </div>
+
+  <!-- ── ARRAYS & OBJECTS ── -->
+  <div class="sub-heading yellow">📦 Arrays &amp; Objects</div>
+  <div class="cards">
+
+    <div class="card">
+      <span class="card-tag js">ARRAYS</span>
+      <h3>Array Methods — Complete</h3>
+      <p>Arrays ke saath kaam karne ke sab important methods.</p>
+      <pre><span class="kw">const</span> arr = [<span class="vl">1</span>, <span class="vl">2</span>, <span class="vl">3</span>, <span class="vl">4</span>, <span class="vl">5</span>];
+
+<span class="cm">// Add / Remove</span>
+arr.<span class="fn">push</span>(<span class="vl">6</span>);         <span class="cm">// add end → [1,2,3,4,5,6]</span>
+arr.<span class="fn">pop</span>();           <span class="cm">// remove end</span>
+arr.<span class="fn">unshift</span>(<span class="vl">0</span>);     <span class="cm">// add start → [0,1,2,3,4,5]</span>
+arr.<span class="fn">shift</span>();         <span class="cm">// remove start</span>
+arr.<span class="fn">splice</span>(<span class="vl">1</span>, <span class="vl">2</span>);   <span class="cm">// remove 2 from index 1</span>
+arr.<span class="fn">splice</span>(<span class="vl">1</span>,<span class="vl">0</span>,<span class="vl">99</span>); <span class="cm">// insert 99 at index 1</span>
+
+<span class="cm">// Find / Check</span>
+arr.<span class="fn">indexOf</span>(<span class="vl">3</span>);      <span class="cm">// 2</span>
+arr.<span class="fn">includes</span>(<span class="vl">3</span>);     <span class="cm">// true</span>
+arr.<span class="fn">find</span>(x => x > <span class="vl">3</span>);<span class="cm">// 4</span>
+arr.<span class="fn">findIndex</span>(x=>x><span class="vl">3</span>);<span class="cm">// 3</span>
+arr.length;           <span class="cm">// 5</span>
+
+<span class="cm">// Transform</span>
+arr.<span class="fn">map</span>(x => x * <span class="vl">2</span>);          <span class="cm">// [2,4,6,8,10]</span>
+arr.<span class="fn">filter</span>(x => x > <span class="vl">2</span>);       <span class="cm">// [3,4,5]</span>
+arr.<span class="fn">reduce</span>((a, b) => a + b);   <span class="cm">// 15</span>
+arr.<span class="fn">forEach</span>(x => console.<span class="fn">log</span>(x));
+arr.<span class="fn">sort</span>((a, b) => a - b);      <span class="cm">// ascending</span>
+arr.<span class="fn">reverse</span>();                 <span class="cm">// [5,4,3,2,1]</span>
+arr.<span class="fn">slice</span>(<span class="vl">1</span>, <span class="vl">3</span>);               <span class="cm">// [2,3]</span>
+arr.<span class="fn">join</span>(<span class="st">", "</span>);                <span class="cm">// "1, 2, 3, 4, 5"</span>
+arr.<span class="fn">flat</span>();                    <span class="cm">// flatten nested</span>
+arr.<span class="fn">some</span>(x => x > <span class="vl">4</span>);         <span class="cm">// true</span>
+arr.<span class="fn">every</span>(x => x > <span class="vl">0</span>);        <span class="cm">// true</span>
+[...<span class="vl">arr1</span>, ...<span class="vl">arr2</span>];            <span class="cm">// merge arrays</span>
+Array.<span class="fn">from</span>(<span class="st">"hello"</span>);           <span class="cm">// ["h","e","l","l","o"]</span>
+Array.<span class="fn">isArray</span>(arr);            <span class="cm">// true</span></pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag js">OBJECTS</span>
+      <h3>Objects — Complete Guide</h3>
+      <p>Objects = key:value pairs. JS mein sab kuch ek object hai!</p>
+      <pre><span class="cm">// Create</span>
+<span class="kw">const</span> student = {
+  name: <span class="st">"Ahmed"</span>,
+  age: <span class="vl">20</span>,
+  grades: [<span class="vl">90</span>, <span class="vl">85</span>, <span class="vl">92</span>],
+  address: { city: <span class="st">"Karachi"</span> },
+  <span class="fn">greet</span>() {
+    <span class="kw">return</span> <span class="st">`Hi, I'm ${this.name}`</span>;
+  }
+};
+
+<span class="cm">// Access</span>
+student.name;               <span class="cm">// dot notation</span>
+student[<span class="st">"name"</span>];           <span class="cm">// bracket notation</span>
+student.address.city;       <span class="cm">// "Karachi"</span>
+
+<span class="cm">// Modify</span>
+student.age = <span class="vl">21</span>;
+student.email = <span class="st">"a@b.com"</span>; <span class="cm">// add new key</span>
+<span class="kw">delete</span> student.age;         <span class="cm">// remove key</span>
+
+<span class="cm">// Destructuring</span>
+<span class="kw">const</span> { name, age } = student;
+
+<span class="cm">// Spread</span>
+<span class="kw">const</span> copy    = { ...student };
+<span class="kw">const</span> updated = { ...student, age: <span class="vl">22</span> };
+
+<span class="cm">// Object methods</span>
+Object.<span class="fn">keys</span>(student);    <span class="cm">// ["name","age",...]</span>
+Object.<span class="fn">values</span>(student);  <span class="cm">// ["Ahmed",20,...]</span>
+Object.<span class="fn">entries</span>(student); <span class="cm">// [["name","Ahmed"],...]</span>
+Object.<span class="fn">assign</span>({}, a, b); <span class="cm">// merge objects</span>
+Object.<span class="fn">freeze</span>(student);  <span class="cm">// can't change</span></pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag js">DESTRUCTURING</span>
+      <h3>Destructuring &amp; Spread</h3>
+      <p>Modern JS ka bahut useful feature. Code chhota ho jata hai!</p>
+      <pre><span class="cm">// Array destructuring</span>
+<span class="kw">const</span> [a, b, c] = [<span class="vl">1</span>, <span class="vl">2</span>, <span class="vl">3</span>];
+<span class="kw">const</span> [first, ...rest] = [<span class="vl">1</span>, <span class="vl">2</span>, <span class="vl">3</span>, <span class="vl">4</span>];
+<span class="cm">// first = 1, rest = [2,3,4]</span>
+
+<span class="cm">// Object destructuring</span>
+<span class="kw">const</span> { name, age, city = <span class="st">"Karachi"</span> } = user;
+<span class="kw">const</span> { name: userName } = user; <span class="cm">// rename</span>
+
+<span class="cm">// Nested destructuring</span>
+<span class="kw">const</span> { address: { city } } = user;
+
+<span class="cm">// Function params</span>
+<span class="kw">function</span> <span class="fn">greet</span>({ name, age }) {
+  <span class="kw">return</span> <span class="st">`${name} is ${age}`</span>;
+}
+
+<span class="cm">// Spread operator</span>
+<span class="kw">const</span> arr1 = [<span class="vl">1</span>, <span class="vl">2</span>];
+<span class="kw">const</span> arr2 = [...arr1, <span class="vl">3</span>, <span class="vl">4</span>]; <span class="cm">// [1,2,3,4]</span>
+<span class="kw">const</span> obj2 = { ...obj1, key: <span class="st">"val"</span> };</pre>
+    </div>
+
+  </div>
+
+  <!-- ── DOM ── -->
+  <div class="sub-heading yellow">🌳 DOM Manipulation</div>
+  <div class="cards">
+
+    <div class="card">
+      <span class="card-tag js">DOM SELECT</span>
+      <h3>DOM Selection Methods</h3>
+      <p>HTML elements ko JS mein pakadne ke tarike.</p>
+      <pre><span class="cm">// Single element</span>
+document.<span class="fn">querySelector</span>(<span class="st">'.card'</span>);      <span class="cm">// CSS selector</span>
+document.<span class="fn">querySelector</span>(<span class="st">'#hero'</span>);
+document.<span class="fn">querySelector</span>(<span class="st">'input[type=text]'</span>);
+document.<span class="fn">getElementById</span>(<span class="st">'hero'</span>);     <span class="cm">// by ID</span>
+document.<span class="fn">querySelector</span>(<span class="st">'h1'</span>);        <span class="cm">// first h1</span>
+
+<span class="cm">// Multiple elements</span>
+document.<span class="fn">querySelectorAll</span>(<span class="st">'.card'</span>);   <span class="cm">// NodeList</span>
+document.<span class="fn">getElementsByClassName</span>(<span class="st">'card'</span>);
+document.<span class="fn">getElementsByTagName</span>(<span class="st">'p'</span>);
+
+<span class="cm">// Parent / child navigation</span>
+el.parentElement;
+el.parentNode;
+el.children;
+el.firstElementChild;
+el.lastElementChild;
+el.nextElementSibling;
+el.previousElementSibling;</pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag js">DOM MODIFY</span>
+      <h3>DOM Modification</h3>
+      <p>Elements ka content, style, attributes sab badal sakte ho.</p>
+      <pre><span class="kw">const</span> el = document.<span class="fn">querySelector</span>(<span class="st">'h1'</span>);
+
+<span class="cm">// Content</span>
+el.textContent = <span class="st">"New text"</span>;
+el.innerHTML   = <span class="st">"&lt;b&gt;Bold!&lt;/b&gt;"</span>;
+el.innerText   = <span class="st">"Visible text"</span>;
+
+<span class="cm">// CSS styles</span>
+el.style.color       = <span class="st">"red"</span>;
+el.style.fontSize    = <span class="st">"24px"</span>;
+el.style.display     = <span class="st">"none"</span>;
+el.style.cssText     = <span class="st">"color:red; font-size:24px"</span>;
+
+<span class="cm">// Classes</span>
+el.classList.<span class="fn">add</span>(<span class="st">"active"</span>);
+el.classList.<span class="fn">remove</span>(<span class="st">"active"</span>);
+el.classList.<span class="fn">toggle</span>(<span class="st">"hidden"</span>);
+el.classList.<span class="fn">contains</span>(<span class="st">"active"</span>); <span class="cm">// true/false</span>
+el.classList.<span class="fn">replace</span>(<span class="st">"old"</span>, <span class="st">"new"</span>);
+el.className = <span class="st">"card active"</span>;
+
+<span class="cm">// Attributes</span>
+el.<span class="fn">getAttribute</span>(<span class="st">"src"</span>);
+el.<span class="fn">setAttribute</span>(<span class="st">"src"</span>, <span class="st">"new.jpg"</span>);
+el.<span class="fn">removeAttribute</span>(<span class="st">"disabled"</span>);
+el.<span class="fn">hasAttribute</span>(<span class="st">"href"</span>);         <span class="cm">// true/false</span>
+el.id       = <span class="st">"myId"</span>;
+el.href     = <span class="st">"https://..."</span>;
+el.value    = <span class="st">"input value"</span>;
+el.checked  = <span class="vl">true</span>;
+el.disabled = <span class="vl">false</span>;</pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag js">DOM CREATE</span>
+      <h3>Create &amp; Delete Elements</h3>
+      <p>JS se naye HTML elements banao aur delete karo!</p>
+      <pre><span class="cm">// Create element</span>
+<span class="kw">const</span> div = document.<span class="fn">createElement</span>(<span class="st">'div'</span>);
+div.textContent = <span class="st">"New element!"</span>;
+div.classList.<span class="fn">add</span>(<span class="st">"card"</span>);
+
+<span class="cm">// Add to page</span>
+document.body.<span class="fn">appendChild</span>(div);       <span class="cm">// end</span>
+document.body.<span class="fn">prepend</span>(div);           <span class="cm">// start</span>
+parent.<span class="fn">insertBefore</span>(div, sibling);
+parent.<span class="fn">append</span>(div, <span class="st">"text"</span>);
+el.<span class="fn">insertAdjacentHTML</span>(<span class="st">'beforeend'</span>,
+  <span class="st">'&lt;p&gt;Hello&lt;/p&gt;'</span>);
+<span class="cm">/* positions: beforebegin, afterbegin,
+               beforeend, afterend */</span>
+
+<span class="cm">// Clone</span>
+<span class="kw">const</span> clone = el.<span class="fn">cloneNode</span>(<span class="vl">true</span>); <span class="cm">// deep clone</span>
+
+<span class="cm">// Remove</span>
+el.<span class="fn">remove</span>();
+parent.<span class="fn">removeChild</span>(child);</pre>
+    </div>
+
+  </div>
+
+  <!-- ── EVENTS ── -->
+  <div class="sub-heading yellow">🖱️ Events</div>
+  <div class="cards">
+
+    <div class="card">
+      <span class="card-tag js">EVENTS</span>
+      <h3>Event Listeners — All Types</h3>
+      <p>User ke actions pe react karo — click, scroll, keyboard, mouse, form events.</p>
+      <pre>btn.<span class="fn">addEventListener</span>(<span class="st">'click'</span>, <span class="fn">handler</span>);
+btn.<span class="fn">removeEventListener</span>(<span class="st">'click'</span>, <span class="fn">handler</span>);
+
+<span class="cm">// Mouse events</span>
+el.<span class="fn">addEventListener</span>(<span class="st">'click'</span>, fn);
+el.<span class="fn">addEventListener</span>(<span class="st">'dblclick'</span>, fn);
+el.<span class="fn">addEventListener</span>(<span class="st">'mouseenter'</span>, fn);
+el.<span class="fn">addEventListener</span>(<span class="st">'mouseleave'</span>, fn);
+el.<span class="fn">addEventListener</span>(<span class="st">'mouseover'</span>, fn);
+el.<span class="fn">addEventListener</span>(<span class="st">'mouseout'</span>, fn);
+el.<span class="fn">addEventListener</span>(<span class="st">'mousemove'</span>, fn);
+el.<span class="fn">addEventListener</span>(<span class="st">'mousedown'</span>, fn);
+el.<span class="fn">addEventListener</span>(<span class="st">'mouseup'</span>, fn);
+el.<span class="fn">addEventListener</span>(<span class="st">'contextmenu'</span>, fn); <span class="cm">// right click</span>
+
+<span class="cm">// Keyboard events</span>
+document.<span class="fn">addEventListener</span>(<span class="st">'keydown'</span>, fn);
+document.<span class="fn">addEventListener</span>(<span class="st">'keyup'</span>, fn);
+document.<span class="fn">addEventListener</span>(<span class="st">'keypress'</span>, fn);
+
+<span class="cm">// Form events</span>
+form.<span class="fn">addEventListener</span>(<span class="st">'submit'</span>, fn);
+input.<span class="fn">addEventListener</span>(<span class="st">'change'</span>, fn);
+input.<span class="fn">addEventListener</span>(<span class="st">'input'</span>, fn);
+input.<span class="fn">addEventListener</span>(<span class="st">'focus'</span>, fn);
+input.<span class="fn">addEventListener</span>(<span class="st">'blur'</span>, fn);
+
+<span class="cm">// Window events</span>
+window.<span class="fn">addEventListener</span>(<span class="st">'load'</span>, fn);
+window.<span class="fn">addEventListener</span>(<span class="st">'resize'</span>, fn);
+window.<span class="fn">addEventListener</span>(<span class="st">'scroll'</span>, fn);
+document.<span class="fn">addEventListener</span>(<span class="st">'DOMContentLoaded'</span>, fn);
+
+<span class="cm">// Touch events (mobile)</span>
+el.<span class="fn">addEventListener</span>(<span class="st">'touchstart'</span>, fn);
+el.<span class="fn">addEventListener</span>(<span class="st">'touchend'</span>, fn);
+el.<span class="fn">addEventListener</span>(<span class="st">'touchmove'</span>, fn);</pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag js">EVENT OBJECT</span>
+      <h3>Event Object (e)</h3>
+      <p>Jab event hota hai, handler ko event object milta hai — bahut info hoti hai usme!</p>
+      <pre>btn.<span class="fn">addEventListener</span>(<span class="st">'click'</span>, (e) => {
+  e.<span class="fn">preventDefault</span>();   <span class="cm">// default action rokna</span>
+  e.<span class="fn">stopPropagation</span>(); <span class="cm">// parent tak na jaane dena</span>
+
+  e.target;             <span class="cm">// jinpe click hua</span>
+  e.currentTarget;      <span class="cm">// listener wala element</span>
+  e.type;               <span class="cm">// "click"</span>
+
+  <span class="cm">// Mouse position</span>
+  e.clientX; e.clientY; <span class="cm">// from viewport</span>
+  e.pageX;   e.pageY;   <span class="cm">// from page</span>
+
+  <span class="cm">// Keyboard</span>
+  e.key;       <span class="cm">// "Enter", "Escape", "a"</span>
+  e.keyCode;   <span class="cm">// 13, 27, 65 (old)</span>
+  e.ctrlKey;   <span class="cm">// true if Ctrl pressed</span>
+  e.shiftKey;
+  e.altKey;
+
+  <span class="cm">// Form input value</span>
+  e.target.value;
+  e.target.checked;
+});</pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag js">EVENT DELEGATION</span>
+      <h3>Event Delegation</h3>
+      <p>Parent pe listener lagao, children ke events handle karo. Memory efficient!</p>
+      <pre><span class="cm">// Instead of this (bad for many items):</span>
+document.<span class="fn">querySelectorAll</span>(<span class="st">'.btn'</span>)
+  .<span class="fn">forEach</span>(btn =>
+    btn.<span class="fn">addEventListener</span>(<span class="st">'click'</span>, fn));
+
+<span class="cm">// Do this (event delegation):</span>
+document.<span class="fn">querySelector</span>(<span class="st">'.container'</span>)
+  .<span class="fn">addEventListener</span>(<span class="st">'click'</span>, (e) => {
+    <span class="kw">if</span> (e.target.<span class="fn">matches</span>(<span class="st">'.btn'</span>)) {
+      console.<span class="fn">log</span>(<span class="st">"Button clicked!"</span>);
+    }
+    <span class="kw">if</span> (e.target.<span class="fn">closest</span>(<span class="st">'.card'</span>)) {
+      console.<span class="fn">log</span>(<span class="st">"Card clicked!"</span>);
+    }
+  });</pre>
+    </div>
+
+  </div>
+
+  <!-- ── ASYNC ── -->
+  <div class="sub-heading yellow">⏳ Async JavaScript</div>
+  <div class="cards">
+
+    <div class="card">
+      <span class="card-tag js">TIMERS</span>
+      <h3>setTimeout &amp; setInterval</h3>
+      <p>Code ko baad mein ya baar baar chalane ke liye.</p>
+      <pre><span class="cm">// Run once after delay</span>
+<span class="kw">const</span> timer = <span class="fn">setTimeout</span>(() => {
+  console.<span class="fn">log</span>(<span class="st">"1 second baad!"</span>);
+}, <span class="vl">1000</span>);
+
+<span class="fn">clearTimeout</span>(timer); <span class="cm">// cancel it</span>
+
+<span class="cm">// Run repeatedly</span>
+<span class="kw">const</span> interval = <span class="fn">setInterval</span>(() => {
+  console.<span class="fn">log</span>(<span class="st">"Har second!"</span>);
+}, <span class="vl">1000</span>);
+
+<span class="fn">clearInterval</span>(interval); <span class="cm">// stop it</span>
+
+<span class="cm">// requestAnimationFrame (smooth animation)</span>
+<span class="kw">function</span> <span class="fn">animate</span>() {
+  <span class="cm">// update animation</span>
+  requestAnimationFrame(<span class="fn">animate</span>);
+}
+<span class="fn">animate</span>();</pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag js">PROMISES</span>
+      <h3>Promises</h3>
+      <p>Async operation ka future result represent karta hai.</p>
+      <pre><span class="cm">// Create a promise</span>
+<span class="kw">const</span> p = <span class="kw">new</span> <span class="fn">Promise</span>((resolve, reject) => {
+  <span class="kw">const</span> success = <span class="vl">true</span>;
+  <span class="kw">if</span> (success) {
+    <span class="fn">resolve</span>(<span class="st">"Data!"</span>);
+  } <span class="kw">else</span> {
+    <span class="fn">reject</span>(<span class="st">"Error!"</span>);
+  }
+});
+
+<span class="cm">// Use it</span>
+p
+  .<span class="fn">then</span>(data => console.<span class="fn">log</span>(data))
+  .<span class="fn">catch</span>(err  => console.<span class="fn">error</span>(err))
+  .<span class="fn">finally</span>(()  => console.<span class="fn">log</span>(<span class="st">"Done"</span>));
+
+<span class="cm">// Multiple promises</span>
+Promise.<span class="fn">all</span>([p1, p2, p3]);     <span class="cm">// wait for all</span>
+Promise.<span class="fn">race</span>([p1, p2, p3]);    <span class="cm">// first one wins</span>
+Promise.<span class="fn">allSettled</span>([p1, p2]);  <span class="cm">// all results</span>
+Promise.<span class="fn">any</span>([p1, p2, p3]);     <span class="cm">// first success</span></pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag js">ASYNC/AWAIT</span>
+      <h3>async / await</h3>
+      <p>Promises ko aasaan tarike se likhne ka modern way!</p>
+      <pre><span class="cm">// async function</span>
+<span class="kw">async function</span> <span class="fn">loadUser</span>(id) {
+  <span class="kw">try</span> {
+    <span class="kw">const</span> res  = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="st">`/api/user/${id}`</span>);
+
+    <span class="kw">if</span> (!res.ok) <span class="kw">throw new</span> <span class="fn">Error</span>(<span class="st">"Not found"</span>);
+
+    <span class="kw">const</span> data = <span class="kw">await</span> res.<span class="fn">json</span>();
+    console.<span class="fn">log</span>(data);
+    <span class="kw">return</span> data;
+  } <span class="kw">catch</span> (err) {
+    console.<span class="fn">error</span>(<span class="st">"Error:"</span>, err.message);
+  } <span class="kw">finally</span> {
+    console.<span class="fn">log</span>(<span class="st">"Request done!"</span>);
+  }
+}
+
+<span class="cm">// Multiple awaits</span>
+<span class="kw">async function</span> <span class="fn">getData</span>() {
+  <span class="kw">const</span> [users, posts] = <span class="kw">await</span> Promise.<span class="fn">all</span>([
+    <span class="fn">fetch</span>(<span class="st">'/api/users'</span>).<span class="fn">then</span>(r => r.<span class="fn">json</span>()),
+    <span class="fn">fetch</span>(<span class="st">'/api/posts'</span>).<span class="fn">then</span>(r => r.<span class="fn">json</span>()),
+  ]);
+}</pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag js">FETCH API</span>
+      <h3>fetch() — HTTP Requests</h3>
+      <p>Internet se data laane ke liye. GET, POST, PUT, DELETE — sab kuch!</p>
+      <pre><span class="cm">// GET request</span>
+<span class="kw">const</span> res  = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="st">'https://api.example.com/data'</span>);
+<span class="kw">const</span> data = <span class="kw">await</span> res.<span class="fn">json</span>();
+
+<span class="cm">// POST request</span>
+<span class="kw">const</span> res = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="st">'/api/users'</span>, {
+  method: <span class="st">'POST'</span>,
+  headers: {
+    <span class="st">'Content-Type'</span>: <span class="st">'application/json'</span>,
+    <span class="st">'Authorization'</span>: <span class="st">'Bearer TOKEN'</span>,
+  },
+  body: JSON.<span class="fn">stringify</span>({ name: <span class="st">"Ahmed"</span> }),
+});
+
+<span class="cm">// Response methods</span>
+res.json();    <span class="cm">// parse as JSON</span>
+res.text();    <span class="cm">// parse as text</span>
+res.blob();    <span class="cm">// parse as file</span>
+res.status;    <span class="cm">// 200, 404, 500</span>
+res.ok;        <span class="cm">// true if 200-299</span></pre>
+    </div>
+
+  </div>
+
+  <!-- ── OOP ── -->
+  <div class="sub-heading yellow">🏗️ OOP &amp; Modern JS</div>
+  <div class="cards">
+
+    <div class="card">
+      <span class="card-tag js">CLASSES</span>
+      <h3>Classes &amp; OOP</h3>
+      <p>Objects banane ka template. Inheritance ke saath bahut powerful!</p>
+      <pre><span class="kw">class</span> <span class="fn">Animal</span> {
+  <span class="cm">// Class field</span>
+  #name; <span class="cm">// private field</span>
+
+  <span class="fn">constructor</span>(name, sound) {
+    <span class="kw">this</span>.#name  = name;
+    <span class="kw">this</span>.sound = sound;
+  }
+
+  <span class="cm">// Method</span>
+  <span class="fn">speak</span>() {
+    <span class="kw">return</span> <span class="st">`${this.#name} says ${this.sound}`</span>;
+  }
+
+  <span class="cm">// Static method</span>
+  <span class="kw">static</span> <span class="fn">create</span>(name) {
+    <span class="kw">return new</span> <span class="fn">Animal</span>(name, <span class="st">"..."</span>);
+  }
+
+  <span class="cm">// Getter</span>
+  <span class="kw">get</span> <span class="fn">info</span>() { <span class="kw">return</span> <span class="kw">this</span>.#name; }
+}
+
+<span class="cm">// Inheritance</span>
+<span class="kw">class</span> <span class="fn">Dog</span> <span class="kw">extends</span> <span class="fn">Animal</span> {
+  <span class="fn">constructor</span>(name) {
+    <span class="kw">super</span>(name, <span class="st">"Woof!"</span>); <span class="cm">// parent constructor</span>
+  }
+  <span class="fn">fetch</span>() { <span class="kw">return</span> <span class="st">"Fetching! 🎾"</span>; }
+}
+
+<span class="kw">const</span> dog = <span class="kw">new</span> <span class="fn">Dog</span>(<span class="st">"Buddy"</span>);
+dog.<span class="fn">speak</span>(); <span class="cm">// "Buddy says Woof!"</span>
+dog <span class="kw">instanceof</span> <span class="fn">Dog</span>;    <span class="cm">// true</span>
+dog <span class="kw">instanceof</span> <span class="fn">Animal</span>; <span class="cm">// true</span></pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag js">STORAGE</span>
+      <h3>localStorage &amp; sessionStorage</h3>
+      <p>Browser mein data save karo. localStorage = permanent, sessionStorage = tab band hone pe delete.</p>
+      <pre><span class="cm">// localStorage</span>
+localStorage.<span class="fn">setItem</span>(<span class="st">'name'</span>, <span class="st">'Ahmed'</span>);
+localStorage.<span class="fn">getItem</span>(<span class="st">'name'</span>);          <span class="cm">// "Ahmed"</span>
+localStorage.<span class="fn">removeItem</span>(<span class="st">'name'</span>);
+localStorage.<span class="fn">clear</span>();                  <span class="cm">// delete all</span>
+localStorage.length;                     <span class="cm">// count</span>
+
+<span class="cm">// Save objects (stringify!)</span>
+<span class="kw">const</span> user = { name: <span class="st">"Ahmed"</span>, age: <span class="vl">20</span> };
+localStorage.<span class="fn">setItem</span>(<span class="st">'user'</span>, JSON.<span class="fn">stringify</span>(user));
+<span class="kw">const</span> saved = JSON.<span class="fn">parse</span>(localStorage.<span class="fn">getItem</span>(<span class="st">'user'</span>));
+
+<span class="cm">// sessionStorage (same API, clears on tab close)</span>
+sessionStorage.<span class="fn">setItem</span>(<span class="st">'temp'</span>, <span class="st">'value'</span>);
+sessionStorage.<span class="fn">getItem</span>(<span class="st">'temp'</span>);
+
+<span class="cm">// Cookies</span>
+document.cookie = <span class="st">"name=Ahmed; expires=..."</span>;
+document.cookie; <span class="cm">// read all cookies</span></pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag js">ES6+ FEATURES</span>
+      <h3>Modern JS Features</h3>
+      <p>ES6+ ke important features jo aaj kal har jagah use hote hain.</p>
+      <pre><span class="cm">// Optional chaining ?.</span>
+<span class="kw">const</span> city = user?.address?.city;     <span class="cm">// no error if undefined</span>
+<span class="kw">const</span> val  = arr?.[<span class="vl">0</span>]?.name;
+
+<span class="cm">// Nullish coalescing ??</span>
+<span class="kw">const</span> name = user.name ?? <span class="st">"Guest"</span>;    <span class="cm">// if null/undefined</span>
+
+<span class="cm">// Logical assignment</span>
+user.name ??= <span class="st">"Default"</span>;              <span class="cm">// assign if null</span>
+count ||= <span class="vl">0</span>;                           <span class="cm">// assign if falsy</span>
+count &&= count + <span class="vl">1</span>;                   <span class="cm">// assign if truthy</span>
+
+<span class="cm">// Modules (in .js files)</span>
+<span class="kw">export const</span> PI = <span class="vl">3.14</span>;
+<span class="kw">export default function</span> <span class="fn">main</span>() {}
+<span class="kw">import</span> { PI } <span class="kw">from</span> <span class="st">'./math.js'</span>;
+<span class="kw">import</span> main  <span class="kw">from</span> <span class="st">'./main.js'</span>;
+<span class="kw">import</span> * <span class="kw">as</span> math <span class="kw">from</span> <span class="st">'./math.js'</span>;
+
+<span class="cm">// Dynamic import</span>
+<span class="kw">const</span> mod = <span class="kw">await</span> <span class="kw">import</span>(<span class="st">'./module.js'</span>);</pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag js">ERROR HANDLING</span>
+      <h3>try / catch / finally</h3>
+      <p>Errors handle karo gracefully — app crash na ho!</p>
+      <pre><span class="kw">try</span> {
+  <span class="cm">// Yahan kuch galat ho sakta hai</span>
+  <span class="kw">const</span> data = JSON.<span class="fn">parse</span>(badJSON);
+  <span class="fn">riskyFunction</span>();
+} <span class="kw">catch</span> (error) {
+  <span class="cm">// Error pakad lo</span>
+  console.<span class="fn">error</span>(error.message);
+  console.<span class="fn">error</span>(error.name);    <span class="cm">// TypeError etc</span>
+  console.<span class="fn">error</span>(error.stack);
+} <span class="kw">finally</span> {
+  <span class="cm">// Hamesha chalega — error ho ya na ho</span>
+  console.<span class="fn">log</span>(<span class="st">"Cleanup done!"</span>);
+}
+
+<span class="cm">// Custom error</span>
+<span class="kw">throw new</span> <span class="fn">Error</span>(<span class="st">"Something went wrong!"</span>);
+<span class="kw">throw new</span> <span class="fn">TypeError</span>(<span class="st">"Wrong type!"</span>);
+<span class="kw">throw new</span> <span class="fn">RangeError</span>(<span class="st">"Out of range!"</span>);</pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag js">JSON</span>
+      <h3>JSON — JavaScript Object Notation</h3>
+      <p>Data exchange ke liye. APIs se data JSON format mein aata hai.</p>
+      <pre><span class="cm">// Object to JSON string</span>
+<span class="kw">const</span> obj = { name: <span class="st">"Ahmed"</span>, age: <span class="vl">20</span> };
+<span class="kw">const</span> str = JSON.<span class="fn">stringify</span>(obj);
+<span class="cm">// → '{"name":"Ahmed","age":20}'</span>
+
+<span class="cm">// Pretty print</span>
+JSON.<span class="fn">stringify</span>(obj, <span class="vl">null</span>, <span class="vl">2</span>);
+
+<span class="cm">// JSON string to Object</span>
+<span class="kw">const</span> parsed = JSON.<span class="fn">parse</span>(str);
+<span class="cm">// → { name: "Ahmed", age: 20 }</span>
+
+<span class="cm">// Deep clone using JSON</span>
+<span class="kw">const</span> clone = JSON.<span class="fn">parse</span>(JSON.<span class="fn">stringify</span>(obj));
+
+<span class="cm">// JSON from API</span>
+<span class="kw">const</span> res  = <span class="kw">await</span> <span class="fn">fetch</span>(<span class="st">'/api/data'</span>);
+<span class="kw">const</span> data = <span class="kw">await</span> res.<span class="fn">json</span>(); <span class="cm">// auto parse!</span></pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag js">DATE & TIME</span>
+      <h3>Date Object</h3>
+      <p>Date aur time ke saath kaam karo.</p>
+      <pre><span class="kw">const</span> now  = <span class="kw">new</span> <span class="fn">Date</span>();            <span class="cm">// current date</span>
+<span class="kw">const</span> date = <span class="kw">new</span> <span class="fn">Date</span>(<span class="st">'2024-01-15'</span>); <span class="cm">// specific</span>
+<span class="kw">const</span> ts   = Date.<span class="fn">now</span>();             <span class="cm">// timestamp (ms)</span>
+
+now.<span class="fn">getFullYear</span>();   <span class="cm">// 2025</span>
+now.<span class="fn">getMonth</span>();      <span class="cm">// 0-11</span>
+now.<span class="fn">getDate</span>();       <span class="cm">// 1-31</span>
+now.<span class="fn">getDay</span>();        <span class="cm">// 0-6 (Sun=0)</span>
+now.<span class="fn">getHours</span>();      <span class="cm">// 0-23</span>
+now.<span class="fn">getMinutes</span>();    <span class="cm">// 0-59</span>
+now.<span class="fn">getSeconds</span>();    <span class="cm">// 0-59</span>
+
+now.<span class="fn">toLocaleDateString</span>(); <span class="cm">// "1/15/2024"</span>
+now.<span class="fn">toLocaleTimeString</span>(); <span class="cm">// "10:30:00 AM"</span>
+now.<span class="fn">toISOString</span>();        <span class="cm">// "2024-01-15T..."</span></pre>
+    </div>
+
+    <div class="card">
+      <span class="card-tag js">WINDOW & DOCUMENT</span>
+      <h3>window &amp; document Object</h3>
+      <p>Browser window aur page ke bare mein info aur methods.</p>
+      <pre><span class="cm">// Window properties</span>
+window.innerWidth;      <span class="cm">// viewport width</span>
+window.innerHeight;     <span class="cm">// viewport height</span>
+window.location.href;   <span class="cm">// current URL</span>
+window.location.reload();<span class="cm">// refresh page</span>
+window.location.replace(<span class="st">'https://...'</span>);
+window.history.<span class="fn">back</span>();  <span class="cm">// go back</span>
+window.history.<span class="fn">forward</span>();
+window.scrollX;         <span class="cm">// scroll position</span>
+window.scrollY;
+
+<span class="cm">// Scroll</span>
+window.<span class="fn">scrollTo</span>(<span class="vl">0</span>, <span class="vl">0</span>);       <span class="cm">// top</span>
+window.<span class="fn">scrollBy</span>(<span class="vl">0</span>, <span class="vl">100</span>);
+el.<span class="fn">scrollIntoView</span>({ behavior: <span class="st">'smooth'</span> });
+
+<span class="cm">// Document info</span>
+document.title;
+document.URL;
+document.documentElement;   <span class="cm">// &lt;html&gt;</span>
+document.head;
+document.body;</pre>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>📚 Made with love by a student, for students &nbsp;|&nbsp; <span>HTML + CSS + JS — Full Notes</span></p>
+  <p style="margin-top:6px; font-size:0.78rem; opacity:0.6;">Keep learning, keep building! 🚀 — Sab kuch yahan hai, bookmark kar lo! 🔖</p>
+</footer>
+
+<script>
+  // Active nav on scroll
+  const sections = document.querySelectorAll('[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 180) current = sec.id;
+    });
+    navLinks.forEach(a => {
+      const href = a.getAttribute('href').replace('#', '');
+      if (href === current) {
+        a.style.fontWeight = '700';
+        a.style.background = '#f0f4ff';
+      } else {
+        a.style.fontWeight = '';
+        a.style.background = '';
+      }
+    });
+  });
+</script>
+</body>
+</html>
